@@ -23,12 +23,12 @@
 
 <p>
   <a href="#showcase"><b>🎬 视觉效果</b></a> &nbsp;·&nbsp;
+  <a href="#framework"><b>🧠 双流架构</b></a> &nbsp;·&nbsp;
   <a href="#highlights"><b>✨ 核心亮点</b></a> &nbsp;·&nbsp;
   <a href="#benchmarks"><b>🏆 16/16 指标</b></a> &nbsp;·&nbsp;
   <a href="#extensions"><b>🔬 三大拓展</b></a> &nbsp;·&nbsp;
   <a href="#web-ui"><b>🖥️ Web 平台</b></a> &nbsp;·&nbsp;
   <a href="#quickstart"><b>⚡ 快速开始</b></a> &nbsp;·&nbsp;
-  <a href="#architecture"><b>🏗️ 项目架构</b></a> &nbsp;·&nbsp;
   <a href="#team"><b>👥 团队与引用</b></a>
 </p>
 
@@ -75,6 +75,45 @@
   </tbody>
 </table>
 </div>
+
+### 3. 跨数据集四条件定性对比与四档强度折中
+
+<div align="center">
+  <img src="docs/media/qualitative_4cond.jpg" width="90%" alt="三组代表数据集四条件定性对比" />
+  <br>
+  <sub>论文图 5 同款（CelebA #5）、CelebA-HQ 与 HDTF 三组代表样例在「未保护 / 仅图像保护 MIS / 仅语音保护 CAF / 双模态联合保护」下的生成效果对比</sub>
+</div>
+
+<br>
+
+<div align="center">
+  <img src="docs/media/strength_tiers.jpg" width="94%" alt="0%/50%/75%/100%四档保护强度对比" />
+  <br>
+  <sub>四档人像保护强度（<code>0% / 50% / 75% / 100%</code>，叠加第五轮 31 dB 语音）：上行为输入肖像保真度（I-PSNR / I-SSIM），下行为 Hallo 生成首帧破坏效果（V-SSIM / Sync）</sub>
+</div>
+
+---
+
+<a id="framework"></a>
+## 🧠 方法原理与双流阶段感知架构
+
+SyncBreaker 在肖像与语音公开发布前分别注入不可感知的微小对抗扰动，可双路联合防御，亦支持单模态独立部署：
+
+<div align="center">
+  <img src="docs/media/paper_overview.jpg" width="90%" alt="SyncBreaker主动多模态保护概览" />
+  <br>
+  <sub>SyncBreaker 发布前主动多模态保护示意（图示引自原论文 <a href="https://arxiv.org/abs/2604.08405">arXiv:2604.08405</a> Fig. 1）</sub>
+</div>
+
+<br>
+
+<div align="center">
+  <img src="docs/media/paper_pipeline.jpg" width="96%" alt="SyncBreaker MIS与CAF双流阶段感知对抗优化流程" />
+  <br>
+  <sub>双流阶段感知对抗优化管线：左侧图像流通过多区间采样（<b>MIS</b>）联合约束早/中/晚期去噪结构与细节；右侧音频流通过跨注意力干扰（<b>CAF</b>）压制特定层级唇部跨注意力方差（图示引自原论文 <a href="https://arxiv.org/abs/2604.08405">arXiv:2604.08405</a> Fig. 2）</sub>
+</div>
+
+> **本项目独立复现与五轮超越核心改进**：在从零复现上述双流白盒计算图的基础上，我们定位并修复了公开版 Hallo 的边缘遮罩负索引越界与双参考帧分支错位；进一步提出 **幂次动量感知保真凸集投影**（提升输入 I-SSIM）、**原声条件引导解耦**（避免人像流欠拟合原声强音素）与 **值投影时序方差 + 可微 `Kim_Vocal_2` 穿透联合优化**，最终在双公开数据集上达成 **16 / 16 项主表指标全面超越原论文**。
 
 ---
 
