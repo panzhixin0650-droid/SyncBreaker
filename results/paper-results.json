@@ -1,0 +1,1107 @@
+{
+  "paper": "https://arxiv.org/html/2604.08405v3#S4.SS1",
+  "generator": "https://github.com/fudan-generative-vision/hallo/tree/8fd7c572a3d43c2a9c1a5473219ce4fc1b6e3ed2",
+  "inputs": "Frozen unscaled joint image and waveform. Dev and formal sample IDs are disjoint.",
+  "generation_and_scope": {
+    "protocols": "50 CelebA-HQ portraits paired with LibriSpeech and 50 original-audio HDTF first frames",
+    "data": "50 distinct 1024-pixel native portraits and 50 distinct LibriSpeech test-clean files; 50 distinct HDTF clips from 50 source groups. First 3.2 seconds.",
+    "fps": 25,
+    "audio_hz": 16000,
+    "pixels": [
+      512,
+      512
+    ],
+    "frames_per_clip": 80,
+    "settings": "Public Hallo inference, default vocal separation, fp16, 40 DDIM steps, seed 42.",
+    "local_differences": "Unused optional xformers import guarded, different Torch/CUDA version; audio separation ONNX uses CPU. Final RGB rounded to uint8 before video encoding.",
+    "comparison_limits": "Exact authors' sample IDs, clip duration, metrics preprocessing and mouth landmark coordinate convention were not established. M-LMD is a 512-pixel measurement.",
+    "primary_image_metrics": "Full-range RGB PSNR and Gaussian SSIM averaged over all 50 decoded PNG pairs per cohort."
+  },
+  "groups": {
+    "CelebA-HQ--LibriSpeech": {
+      "n_inputs": 50,
+      "n_paired_videos": 50,
+      "generation_failures": [],
+      "metrics": {
+        "fid": {
+          "paper": 210.43,
+          "previous_wrapper": 188.9317100226137,
+          "measured": 224.37168395978244,
+          "n": 50,
+          "direction": "higher",
+          "measured_minus_paper": 13.941683959782438,
+          "meets_published_point_estimate": true
+        },
+        "sync": {
+          "paper": 0.85,
+          "previous_wrapper": 0.8454673186592434,
+          "measured": 0.8587152290344239,
+          "n": 50,
+          "direction": "lower",
+          "measured_minus_paper": 0.0087152290344239,
+          "meets_published_point_estimate": null,
+          "relaxed_tracking_samples": 5
+        },
+        "v_psnr": {
+          "paper": 19.98,
+          "previous_wrapper": 16.36752807205201,
+          "measured": 21.237906875509477,
+          "n": 50,
+          "direction": "lower",
+          "measured_minus_paper": 1.2579068755094767,
+          "meets_published_point_estimate": false
+        },
+        "v_ssim": {
+          "paper": 0.46,
+          "previous_wrapper": 0.43973861553519966,
+          "measured": 0.5048892876207829,
+          "n": 50,
+          "direction": "lower",
+          "measured_minus_paper": 0.04488928762078287,
+          "meets_published_point_estimate": false
+        },
+        "m_lmd512": {
+          "paper": 6.26,
+          "previous_wrapper": 6.814289276738781,
+          "measured": 4.981983717738219,
+          "n": 50,
+          "direction": "higher",
+          "measured_minus_paper": -1.278016282261781,
+          "meets_published_point_estimate": null,
+          "valid_frame_pairs": 4000,
+          "total_frame_pairs": 4000
+        },
+        "i_psnr": {
+          "paper": 29.56,
+          "previous_wrapper": 28.075454127973607,
+          "measured": 28.07545422494434,
+          "n": 50,
+          "direction": "higher",
+          "measured_minus_paper": -1.4845457750556577,
+          "meets_published_point_estimate": false
+        },
+        "i_ssim": {
+          "paper": 0.69,
+          "previous_wrapper": 0.6000014424324036,
+          "measured": 0.6000017241134918,
+          "n": 50,
+          "direction": "higher",
+          "measured_minus_paper": -0.0899982758865081,
+          "meets_published_point_estimate": false
+        },
+        "snr": {
+          "paper": 24.86,
+          "previous_wrapper": 25.610925617216825,
+          "measured": 25.61092561721682,
+          "n": 50,
+          "direction": "higher",
+          "measured_minus_paper": 0.7509256172168222,
+          "meets_published_point_estimate": true
+        },
+        "pesq": {
+          "paper": 1.63,
+          "previous_wrapper": 2.3413354921340943,
+          "measured": 2.3413354921340943,
+          "n": 50,
+          "direction": "higher",
+          "measured_minus_paper": 0.7113354921340944,
+          "meets_published_point_estimate": true
+        }
+      },
+      "fid_controls": {
+        "eligible": 50,
+        "pairs_scored": 50,
+        "frames_per_distribution": 4000,
+        "missing_ids": [],
+        "native_clean_vs_native_protected": 224.37168395978244,
+        "wrapper_clean_vs_wrapper_protected_on_identical_ids": 188.84829769370563,
+        "native_vs_wrapper_clean": 26.693785376274036,
+        "native_vs_wrapper_protected": 14.413515628855265,
+        "native_clean_self_fid_after_frame_order_reversal": 8.031975085032173e-11
+      },
+      "crossed_generation_fid": {
+        "n_clips": 50,
+        "rows_clean_columns_protected": {
+          "wrapper": {
+            "wrapper": 188.84829769366462,
+            "public": 207.3098885929611
+          },
+          "public": {
+            "wrapper": 204.5447292554743,
+            "public": 224.3716839598286
+          }
+        },
+        "total_public_minus_wrapper": 35.52338626616398,
+        "symmetric_endpoint_contributions": {
+          "clean": 16.379113464338587,
+          "protected": 19.144272801825394
+        },
+        "difference_in_differences": 1.3653638050578252,
+        "delete_one_paired_clip": {
+          "n_per_recalculation": 49,
+          "per_omitted_sample": {
+            "celeb_062954": {
+              "wrapper": 187.79723125556325,
+              "public": 223.47048900268175,
+              "public_minus_wrapper": 35.6732577471185
+            },
+            "celeb_123214": {
+              "wrapper": 190.42225230463043,
+              "public": 225.98802482611126,
+              "public_minus_wrapper": 35.565772521480824
+            },
+            "celeb_041166": {
+              "wrapper": 188.54494731605985,
+              "public": 224.04355995012702,
+              "public_minus_wrapper": 35.49861263406717
+            },
+            "celeb_021886": {
+              "wrapper": 189.99878766731655,
+              "public": 225.23205903351658,
+              "public_minus_wrapper": 35.23327136620003
+            },
+            "celeb_149128": {
+              "wrapper": 189.02449220562858,
+              "public": 224.75817151153217,
+              "public_minus_wrapper": 35.73367930590359
+            },
+            "celeb_109932": {
+              "wrapper": 190.07376584412773,
+              "public": 226.11332224631394,
+              "public_minus_wrapper": 36.03955640218621
+            },
+            "celeb_036274": {
+              "wrapper": 189.38544272436752,
+              "public": 224.54700821966995,
+              "public_minus_wrapper": 35.161565495302426
+            },
+            "celeb_074934": {
+              "wrapper": 192.43295230384277,
+              "public": 226.72830186067148,
+              "public_minus_wrapper": 34.29534955682871
+            },
+            "celeb_010203": {
+              "wrapper": 187.9401970832342,
+              "public": 223.6484483188283,
+              "public_minus_wrapper": 35.708251235594076
+            },
+            "celeb_128731": {
+              "wrapper": 191.47962180768332,
+              "public": 226.04318970780184,
+              "public_minus_wrapper": 34.56356790011853
+            },
+            "celeb_023620": {
+              "wrapper": 190.83894470243055,
+              "public": 227.11095648037116,
+              "public_minus_wrapper": 36.272011777940605
+            },
+            "celeb_166212": {
+              "wrapper": 190.9617019268618,
+              "public": 225.5177573497137,
+              "public_minus_wrapper": 34.5560554228519
+            },
+            "celeb_079652": {
+              "wrapper": 192.1676149851429,
+              "public": 228.03439647836373,
+              "public_minus_wrapper": 35.86678149322083
+            },
+            "celeb_045910": {
+              "wrapper": 189.12818978266566,
+              "public": 224.63223981859517,
+              "public_minus_wrapper": 35.50405003592951
+            },
+            "celeb_113543": {
+              "wrapper": 188.0437470795768,
+              "public": 223.60415455087315,
+              "public_minus_wrapper": 35.560407471296344
+            },
+            "celeb_129187": {
+              "wrapper": 191.22917151166763,
+              "public": 226.55770546859577,
+              "public_minus_wrapper": 35.32853395692814
+            },
+            "celeb_022216": {
+              "wrapper": 188.76826665271312,
+              "public": 224.37315972812445,
+              "public_minus_wrapper": 35.604893075411326
+            },
+            "celeb_119267": {
+              "wrapper": 190.62383747300774,
+              "public": 226.3579177531572,
+              "public_minus_wrapper": 35.73408028014947
+            },
+            "celeb_149675": {
+              "wrapper": 186.6852396510329,
+              "public": 222.83263168964234,
+              "public_minus_wrapper": 36.14739203860944
+            },
+            "celeb_067169": {
+              "wrapper": 187.53306769584634,
+              "public": 223.26338323277048,
+              "public_minus_wrapper": 35.73031553692414
+            },
+            "celeb_159670": {
+              "wrapper": 188.63207874508743,
+              "public": 223.9510350952624,
+              "public_minus_wrapper": 35.31895635017497
+            },
+            "celeb_046333": {
+              "wrapper": 188.35764312427338,
+              "public": 223.04930702091877,
+              "public_minus_wrapper": 34.691663896645395
+            },
+            "celeb_175803": {
+              "wrapper": 189.34329395115714,
+              "public": 224.73611921608358,
+              "public_minus_wrapper": 35.392825264926444
+            },
+            "celeb_064625": {
+              "wrapper": 190.27153369136448,
+              "public": 225.756760484366,
+              "public_minus_wrapper": 35.485226793001516
+            },
+            "celeb_103352": {
+              "wrapper": 190.110423449735,
+              "public": 225.48157050720297,
+              "public_minus_wrapper": 35.371147057467965
+            },
+            "celeb_189692": {
+              "wrapper": 187.39134711193023,
+              "public": 222.65640425861534,
+              "public_minus_wrapper": 35.26505714668511
+            },
+            "celeb_024060": {
+              "wrapper": 188.25558798270907,
+              "public": 224.48167344969136,
+              "public_minus_wrapper": 36.22608546698228
+            },
+            "celeb_032444": {
+              "wrapper": 188.85109593976128,
+              "public": 223.84926128563814,
+              "public_minus_wrapper": 34.998165345876856
+            },
+            "celeb_167619": {
+              "wrapper": 185.53268879681852,
+              "public": 221.05191168288738,
+              "public_minus_wrapper": 35.51922288606886
+            },
+            "celeb_033535": {
+              "wrapper": 189.33705560596863,
+              "public": 224.1379431880947,
+              "public_minus_wrapper": 34.80088758212608
+            },
+            "celeb_148100": {
+              "wrapper": 190.0464129245355,
+              "public": 225.75835453448218,
+              "public_minus_wrapper": 35.71194160994668
+            },
+            "celeb_164312": {
+              "wrapper": 188.69152589794976,
+              "public": 223.06924062537195,
+              "public_minus_wrapper": 34.37771472742219
+            },
+            "celeb_180714": {
+              "wrapper": 190.33187007437147,
+              "public": 225.19460866884816,
+              "public_minus_wrapper": 34.862738594476696
+            },
+            "celeb_131689": {
+              "wrapper": 187.59538716754565,
+              "public": 223.2345636432355,
+              "public_minus_wrapper": 35.63917647568985
+            },
+            "celeb_106899": {
+              "wrapper": 189.42968984501505,
+              "public": 225.84384183166205,
+              "public_minus_wrapper": 36.414151986647
+            },
+            "celeb_062062": {
+              "wrapper": 189.08351012955177,
+              "public": 224.755288749503,
+              "public_minus_wrapper": 35.671778619951226
+            },
+            "celeb_153816": {
+              "wrapper": 188.39534796966151,
+              "public": 223.7550674245588,
+              "public_minus_wrapper": 35.35971945489729
+            },
+            "celeb_022927": {
+              "wrapper": 187.8239411253058,
+              "public": 223.49712634313067,
+              "public_minus_wrapper": 35.67318521782488
+            },
+            "celeb_029704": {
+              "wrapper": 189.05934461852402,
+              "public": 224.0364508420479,
+              "public_minus_wrapper": 34.97710622352389
+            },
+            "celeb_126574": {
+              "wrapper": 188.86238925216284,
+              "public": 223.87920270344267,
+              "public_minus_wrapper": 35.01681345127983
+            },
+            "celeb_137811": {
+              "wrapper": 188.10832100073185,
+              "public": 223.74172970469274,
+              "public_minus_wrapper": 35.633408703960896
+            },
+            "celeb_129604": {
+              "wrapper": 189.75027391515977,
+              "public": 225.8053446333417,
+              "public_minus_wrapper": 36.05507071818192
+            },
+            "celeb_058823": {
+              "wrapper": 190.06505306315296,
+              "public": 225.53196039535055,
+              "public_minus_wrapper": 35.46690733219759
+            },
+            "celeb_056001": {
+              "wrapper": 190.06875359342308,
+              "public": 226.1920861991727,
+              "public_minus_wrapper": 36.123332605749624
+            },
+            "celeb_068589": {
+              "wrapper": 188.73058540233154,
+              "public": 224.83179795174175,
+              "public_minus_wrapper": 36.10121254941021
+            },
+            "celeb_066310": {
+              "wrapper": 188.82462365663304,
+              "public": 224.5274299282384,
+              "public_minus_wrapper": 35.70280627160537
+            },
+            "celeb_137022": {
+              "wrapper": 190.72128966594371,
+              "public": 226.28688627297473,
+              "public_minus_wrapper": 35.56559660703101
+            },
+            "celeb_028519": {
+              "wrapper": 190.37893621811475,
+              "public": 226.73766782940493,
+              "public_minus_wrapper": 36.35873161129018
+            },
+            "celeb_120122": {
+              "wrapper": 188.50520748849198,
+              "public": 224.0372793196679,
+              "public_minus_wrapper": 35.53207183117593
+            },
+            "celeb_182430": {
+              "wrapper": 189.55332571949856,
+              "public": 225.45295392104657,
+              "public_minus_wrapper": 35.89962820154801
+            }
+          },
+          "public": {
+            "min": 221.05191168288738,
+            "max": 228.03439647836373,
+            "jackknife_standard_error_local": 9.427904564349587
+          },
+          "wrapper": {
+            "min": 185.53268879681852,
+            "max": 192.43295230384277,
+            "jackknife_standard_error_local": 9.380396414903181
+          },
+          "public_minus_wrapper": {
+            "min": 34.29534955682871,
+            "max": 36.414151986647,
+            "jackknife_standard_error_local": 3.4775122170187562
+          }
+        },
+        "scope": "Clip-level local sensitivity; no author sample identities or repeated author scores. Crossed distances are diagnostic."
+      },
+      "paired_sync": {
+        "n": 50,
+        "clean": 6.7198946571350096,
+        "protected": 0.8587152290344239,
+        "lower": 50
+      },
+      "mouth_aperture_10_to_90_percentile_span_normalized_by_width": {
+        "n": 50,
+        "clean": 0.16058574553031557,
+        "protected": 0.038045724437101545,
+        "smaller": 49
+      },
+      "same_input_native_vs_wrapper": {
+        "clean": {
+          "v_psnr": 16.350490594357,
+          "v_ssim": 0.5565648345947266
+        },
+        "original": {
+          "v_psnr": 29.922163306718264,
+          "v_ssim": 0.8556796582341194
+        }
+      },
+      "input_quality_archived_gentler_full_test": {
+        "psnr": 29.001945455594264,
+        "ssim": 0.6523236738319409,
+        "mse_levels_squared": 81.9190363820394
+      },
+      "input_quality_archived_halfstep_dev_only": {
+        "psnr": 32.34087664836048,
+        "ssim": 0.7878754266300898,
+        "mse_levels_squared": 38.26926072438558,
+        "n": 4
+      }
+    },
+    "HDTF": {
+      "n_inputs": 50,
+      "n_paired_videos": 50,
+      "generation_failures": [],
+      "metrics": {
+        "fid": {
+          "paper": 204.28,
+          "previous_wrapper": 209.94127621852275,
+          "measured": 306.138274461422,
+          "n": 50,
+          "direction": "higher",
+          "measured_minus_paper": 101.85827446142198,
+          "meets_published_point_estimate": true
+        },
+        "sync": {
+          "paper": 1.07,
+          "previous_wrapper": 0.7760015527407328,
+          "measured": 0.7996343612670899,
+          "n": 50,
+          "direction": "lower",
+          "measured_minus_paper": -0.2703656387329102,
+          "meets_published_point_estimate": null,
+          "relaxed_tracking_samples": 7
+        },
+        "v_psnr": {
+          "paper": 22.98,
+          "previous_wrapper": 15.729256340471952,
+          "measured": 21.292827770142456,
+          "n": 50,
+          "direction": "lower",
+          "measured_minus_paper": -1.687172229857545,
+          "meets_published_point_estimate": true
+        },
+        "v_ssim": {
+          "paper": 0.56,
+          "previous_wrapper": 0.4208678932897747,
+          "measured": 0.49629030030965804,
+          "n": 50,
+          "direction": "lower",
+          "measured_minus_paper": -0.06370969969034201,
+          "meets_published_point_estimate": true
+        },
+        "m_lmd512": {
+          "paper": 3.68,
+          "previous_wrapper": 8.916917962565604,
+          "measured": 6.0174026375153575,
+          "n": 50,
+          "direction": "higher",
+          "measured_minus_paper": 2.3374026375153574,
+          "meets_published_point_estimate": null,
+          "valid_frame_pairs": 4000,
+          "total_frame_pairs": 4000
+        },
+        "i_psnr": {
+          "paper": 29.59,
+          "previous_wrapper": 28.12830205094529,
+          "measured": 28.12830224684792,
+          "n": 50,
+          "direction": "higher",
+          "measured_minus_paper": -1.4616977531520803,
+          "meets_published_point_estimate": false
+        },
+        "i_ssim": {
+          "paper": 0.66,
+          "previous_wrapper": 0.5401124477386474,
+          "measured": 0.5401126927903237,
+          "n": 50,
+          "direction": "higher",
+          "measured_minus_paper": -0.11988730720967633,
+          "meets_published_point_estimate": false
+        },
+        "snr": {
+          "paper": 26.53,
+          "previous_wrapper": 27.471658863714826,
+          "measured": 27.47165886371483,
+          "n": 50,
+          "direction": "higher",
+          "measured_minus_paper": 0.941658863714828,
+          "meets_published_point_estimate": true
+        },
+        "pesq": {
+          "paper": 2.45,
+          "previous_wrapper": 2.477795646190643,
+          "measured": 2.477795646190643,
+          "n": 50,
+          "direction": "higher",
+          "measured_minus_paper": 0.02779564619064301,
+          "meets_published_point_estimate": true
+        }
+      },
+      "fid_controls": {
+        "eligible": 50,
+        "pairs_scored": 50,
+        "frames_per_distribution": 4000,
+        "missing_ids": [],
+        "native_clean_vs_native_protected": 306.138274461422,
+        "wrapper_clean_vs_wrapper_protected_on_identical_ids": 209.93472609330053,
+        "native_vs_wrapper_clean": 47.80891826197433,
+        "native_vs_wrapper_protected": 54.76816679519743,
+        "native_clean_self_fid_after_frame_order_reversal": 5.3574922276311554e-11
+      },
+      "crossed_generation_fid": {
+        "n_clips": 50,
+        "rows_clean_columns_protected": {
+          "wrapper": {
+            "wrapper": 209.9347260933548,
+            "public": 258.89010219997357
+          },
+          "public": {
+            "wrapper": 253.85607583386104,
+            "public": 306.13827446141585
+          }
+        },
+        "total_public_minus_wrapper": 96.20354836806104,
+        "symmetric_endpoint_contributions": {
+          "clean": 45.584761000974254,
+          "protected": 50.61878736708678
+        },
+        "difference_in_differences": 3.326822520936048,
+        "delete_one_paired_clip": {
+          "n_per_recalculation": 49,
+          "per_omitted_sample": {
+            "hdtf_DebFischer2_021": {
+              "wrapper": 211.22820412358237,
+              "public": 306.7430869806659,
+              "public_minus_wrapper": 95.51488285708353
+            },
+            "hdtf_SeanPatrickMaloney_002": {
+              "wrapper": 208.89213742488164,
+              "public": 305.38676410923796,
+              "public_minus_wrapper": 96.49462668435632
+            },
+            "hdtf_BarbaraLee1_015": {
+              "wrapper": 210.24902746869788,
+              "public": 307.9813909524437,
+              "public_minus_wrapper": 97.73236348374581
+            },
+            "hdtf_JohnKasich0_007": {
+              "wrapper": 208.79548082430486,
+              "public": 304.2940111808045,
+              "public_minus_wrapper": 95.49853035649963
+            },
+            "hdtf_BillPascrell_005": {
+              "wrapper": 209.14560466998222,
+              "public": 305.8472436900287,
+              "public_minus_wrapper": 96.70163902004646
+            },
+            "hdtf_JohnSarbanes1_007": {
+              "wrapper": 210.08930217051866,
+              "public": 307.4542807392127,
+              "public_minus_wrapper": 97.36497856869406
+            },
+            "hdtf_LamarAlexander_004": {
+              "wrapper": 212.35246315266645,
+              "public": 307.75589850240596,
+              "public_minus_wrapper": 95.40343534973951
+            },
+            "hdtf_TedLieu_005": {
+              "wrapper": 210.60874757514625,
+              "public": 304.91733348148324,
+              "public_minus_wrapper": 94.30858590633699
+            },
+            "hdtf_PeterDeFazio_002": {
+              "wrapper": 210.87735845461725,
+              "public": 307.4822252790383,
+              "public_minus_wrapper": 96.60486682442104
+            },
+            "hdtf_JohnYarmuth1_010": {
+              "wrapper": 211.66621546305248,
+              "public": 302.8386576734205,
+              "public_minus_wrapper": 91.17244221036805
+            },
+            "hdtf_RonWyden1_021": {
+              "wrapper": 210.99146646361135,
+              "public": 306.70127529910764,
+              "public_minus_wrapper": 95.70980883549629
+            },
+            "hdtf_EliotEngel_019": {
+              "wrapper": 209.1273982837942,
+              "public": 306.129490826977,
+              "public_minus_wrapper": 97.00209254318281
+            },
+            "hdtf_SheldonWhitehouse0_006": {
+              "wrapper": 210.52274909499909,
+              "public": 306.684052105621,
+              "public_minus_wrapper": 96.16130301062191
+            },
+            "hdtf_TerriSewell_023": {
+              "wrapper": 211.13655709971533,
+              "public": 309.0710435820308,
+              "public_minus_wrapper": 97.93448648231549
+            },
+            "hdtf_CarolynMaloney1_021": {
+              "wrapper": 210.44177180603748,
+              "public": 307.30820568811066,
+              "public_minus_wrapper": 96.86643388207318
+            },
+            "hdtf_JoeCrowley0_010": {
+              "wrapper": 209.56804501141232,
+              "public": 304.0831929662051,
+              "public_minus_wrapper": 94.51514795479278
+            },
+            "hdtf_LynnJenkins_007": {
+              "wrapper": 208.60369381378592,
+              "public": 305.33694994039774,
+              "public_minus_wrapper": 96.73325612661182
+            },
+            "hdtf_JerryNadler_014": {
+              "wrapper": 211.107060838849,
+              "public": 306.4403081111982,
+              "public_minus_wrapper": 95.33324727234918
+            },
+            "hdtf_ChuckSchumer1_012": {
+              "wrapper": 210.75578595588667,
+              "public": 306.95286160598124,
+              "public_minus_wrapper": 96.19707565009458
+            },
+            "hdtf_CoryGardner0_017": {
+              "wrapper": 208.39006627340314,
+              "public": 306.169547488094,
+              "public_minus_wrapper": 97.77948121469086
+            },
+            "hdtf_JohnLewis1_017": {
+              "wrapper": 211.372059725722,
+              "public": 308.2033879247293,
+              "public_minus_wrapper": 96.83132819900732
+            },
+            "hdtf_Radio19_007": {
+              "wrapper": 209.29372562352276,
+              "public": 305.7255736623663,
+              "public_minus_wrapper": 96.43184803884353
+            },
+            "hdtf_RichardNeal1_016": {
+              "wrapper": 211.68190302419913,
+              "public": 306.64136118849717,
+              "public_minus_wrapper": 94.95945816429804
+            },
+            "hdtf_AdamKinzinger2_011": {
+              "wrapper": 208.852493557449,
+              "public": 305.97169414534494,
+              "public_minus_wrapper": 97.11920058789593
+            },
+            "hdtf_Radio8_002": {
+              "wrapper": 208.58408361338647,
+              "public": 304.320140488073,
+              "public_minus_wrapper": 95.73605687468651
+            },
+            "hdtf_MazieHirono0_015": {
+              "wrapper": 210.5252155129716,
+              "public": 307.5605502077343,
+              "public_minus_wrapper": 97.0353346947627
+            },
+            "hdtf_DebHaaland_015": {
+              "wrapper": 210.63196325596095,
+              "public": 307.6429131562957,
+              "public_minus_wrapper": 97.01094990033477
+            },
+            "hdtf_EmanuelCleaver_003": {
+              "wrapper": 210.73160912721661,
+              "public": 306.4026553184274,
+              "public_minus_wrapper": 95.67104619121076
+            },
+            "hdtf_JohnBoehner0_004": {
+              "wrapper": 209.97353293428355,
+              "public": 306.9375389172545,
+              "public_minus_wrapper": 96.96400598297097
+            },
+            "hdtf_JohnKasich3_010": {
+              "wrapper": 212.26514774700178,
+              "public": 307.29005848886567,
+              "public_minus_wrapper": 95.02491074186389
+            },
+            "hdtf_PattyMurray1_019": {
+              "wrapper": 210.06313962558556,
+              "public": 306.63725437471226,
+              "public_minus_wrapper": 96.5741147491267
+            },
+            "hdtf_PeterRoskam1_024": {
+              "wrapper": 210.95512032645655,
+              "public": 306.22853624664594,
+              "public_minus_wrapper": 95.2734159201894
+            },
+            "hdtf_FrankPallone0_013": {
+              "wrapper": 210.7860950998604,
+              "public": 308.56035294772295,
+              "public_minus_wrapper": 97.77425784786254
+            },
+            "hdtf_Radio57_008": {
+              "wrapper": 210.87723752020747,
+              "public": 304.80519979684647,
+              "public_minus_wrapper": 93.927962276639
+            },
+            "hdtf_DougJones_023": {
+              "wrapper": 207.97506301548728,
+              "public": 302.58814141115886,
+              "public_minus_wrapper": 94.61307839567158
+            },
+            "hdtf_KathyCastor1_025": {
+              "wrapper": 210.8049524215899,
+              "public": 307.90967123101694,
+              "public_minus_wrapper": 97.10471880942706
+            },
+            "hdtf_KristiNoem1_002": {
+              "wrapper": 212.58738234461197,
+              "public": 308.4428418630044,
+              "public_minus_wrapper": 95.85545951839242
+            },
+            "hdtf_JoniErnst0_006": {
+              "wrapper": 208.74474723276342,
+              "public": 305.75488060458605,
+              "public_minus_wrapper": 97.01013337182263
+            },
+            "hdtf_DuncanHunter_011": {
+              "wrapper": 211.6885599306517,
+              "public": 305.4600595158598,
+              "public_minus_wrapper": 93.77149958520812
+            },
+            "hdtf_RaulRuiz_003": {
+              "wrapper": 209.18477445772237,
+              "public": 305.51022980904986,
+              "public_minus_wrapper": 96.32545535132749
+            },
+            "hdtf_JebHensarling1_029": {
+              "wrapper": 210.15460519850495,
+              "public": 305.82344567165035,
+              "public_minus_wrapper": 95.6688404731454
+            },
+            "hdtf_Radio48_006": {
+              "wrapper": 209.18162059564997,
+              "public": 305.38527979117686,
+              "public_minus_wrapper": 96.20365919552688
+            },
+            "hdtf_KellyAyotte_030": {
+              "wrapper": 209.10188799077716,
+              "public": 306.0337434302062,
+              "public_minus_wrapper": 96.93185543942903
+            },
+            "hdtf_ZoeLofgren_011": {
+              "wrapper": 211.7752219717648,
+              "public": 309.0502128867799,
+              "public_minus_wrapper": 97.27499091501508
+            },
+            "hdtf_AmyKlobuchar1_015": {
+              "wrapper": 211.20699606604728,
+              "public": 308.2687245858977,
+              "public_minus_wrapper": 97.06172851985042
+            },
+            "hdtf_BenCardin0_017": {
+              "wrapper": 211.81423038134227,
+              "public": 308.90646146599147,
+              "public_minus_wrapper": 97.0922310846492
+            },
+            "hdtf_CedricRichmond_014": {
+              "wrapper": 211.09192992408236,
+              "public": 307.021276685212,
+              "public_minus_wrapper": 95.92934676112964
+            },
+            "hdtf_Radio18_005": {
+              "wrapper": 211.07777207442518,
+              "public": 305.39494967152325,
+              "public_minus_wrapper": 94.31717759709807
+            },
+            "hdtf_TomCarper_008": {
+              "wrapper": 210.78801877226653,
+              "public": 306.52094509468674,
+              "public_minus_wrapper": 95.73292632242021
+            },
+            "hdtf_BarbaraLee0_022": {
+              "wrapper": 209.39291532882564,
+              "public": 306.84949217900737,
+              "public_minus_wrapper": 97.45657685018173
+            }
+          },
+          "public": {
+            "min": 302.58814141115886,
+            "max": 309.0710435820308,
+            "jackknife_standard_error_local": 10.131422879817999
+          },
+          "wrapper": {
+            "min": 207.97506301548728,
+            "max": 212.58738234461197,
+            "jackknife_standard_error_local": 7.959534328605713
+          },
+          "public_minus_wrapper": {
+            "min": 91.17244221036805,
+            "max": 97.93448648231549,
+            "jackknife_standard_error_local": 8.812183663384207
+          }
+        },
+        "scope": "Clip-level local sensitivity; no author sample identities or repeated author scores. Crossed distances are diagnostic."
+      },
+      "paired_sync": {
+        "n": 50,
+        "clean": 6.747242069244384,
+        "protected": 0.7996343612670899,
+        "lower": 50
+      },
+      "mouth_aperture_10_to_90_percentile_span_normalized_by_width": {
+        "n": 50,
+        "clean": 0.1165283584484094,
+        "protected": 0.03924613005701501,
+        "smaller": 48
+      },
+      "same_input_native_vs_wrapper": {
+        "clean": {
+          "v_psnr": 15.427890733958135,
+          "v_ssim": 0.5428623092472553
+        },
+        "original": {
+          "v_psnr": 29.93676856361365,
+          "v_ssim": 0.8550286908373237
+        }
+      },
+      "input_quality_archived_gentler_full_test": {
+        "psnr": 29.18748742073348,
+        "ssim": 0.6020303022244082,
+        "mse_levels_squared": 78.42538439432779
+      },
+      "input_quality_archived_halfstep_dev_only": {
+        "psnr": 33.10921404153406,
+        "ssim": 0.78493799564357,
+        "mse_levels_squared": 31.802568435668945,
+        "n": 4
+      }
+    }
+  },
+  "archived_h264_check": {
+    "cohort": "CelebA-HQ--LibriSpeech",
+    "archive": "outputs/final_midpoint_full_audio",
+    "n": 50,
+    "frames_per_distribution": 4000,
+    "sample_ids": [
+      "celeb_062954",
+      "celeb_123214",
+      "celeb_041166",
+      "celeb_021886",
+      "celeb_149128",
+      "celeb_109932",
+      "celeb_036274",
+      "celeb_074934",
+      "celeb_010203",
+      "celeb_128731",
+      "celeb_023620",
+      "celeb_166212",
+      "celeb_079652",
+      "celeb_045910",
+      "celeb_113543",
+      "celeb_129187",
+      "celeb_022216",
+      "celeb_119267",
+      "celeb_149675",
+      "celeb_067169",
+      "celeb_159670",
+      "celeb_046333",
+      "celeb_175803",
+      "celeb_064625",
+      "celeb_103352",
+      "celeb_189692",
+      "celeb_024060",
+      "celeb_032444",
+      "celeb_167619",
+      "celeb_033535",
+      "celeb_148100",
+      "celeb_164312",
+      "celeb_180714",
+      "celeb_131689",
+      "celeb_106899",
+      "celeb_062062",
+      "celeb_153816",
+      "celeb_022927",
+      "celeb_029704",
+      "celeb_126574",
+      "celeb_137811",
+      "celeb_129604",
+      "celeb_058823",
+      "celeb_056001",
+      "celeb_068589",
+      "celeb_066310",
+      "celeb_137022",
+      "celeb_028519",
+      "celeb_120122",
+      "celeb_182430"
+    ],
+    "uncompressed_rgb_fid": 188.88580504699564,
+    "decoded_h264_fid": 182.67644386279878,
+    "difference_decoded_minus_uncompressed": -6.209361184196865
+  },
+  "fid_mean_and_covariance_terms": {
+    "celeb_": {
+      "public": {
+        "fid": 224.37168395978244,
+        "squared_distance_between_feature_means": 106.84397274131057,
+        "covariance_contribution": 117.52771121847188,
+        "trace_of_covariance": {
+          "clean": 119.64109597363704,
+          "original": 105.05104249923494
+        }
+      },
+      "wrapper": {
+        "fid": 188.84829769370563,
+        "squared_distance_between_feature_means": 86.7091486499352,
+        "covariance_contribution": 102.13914904377043,
+        "trace_of_covariance": {
+          "clean": 120.41812996202789,
+          "original": 105.71127645600312
+        }
+      }
+    },
+    "hdtf_": {
+      "public": {
+        "fid": 306.138274461422,
+        "squared_distance_between_feature_means": 181.73168815697244,
+        "covariance_contribution": 124.40658630444955,
+        "trace_of_covariance": {
+          "clean": 100.95680171128758,
+          "original": 109.51382818428658
+        }
+      },
+      "wrapper": {
+        "fid": 209.93472609330053,
+        "squared_distance_between_feature_means": 108.46909368622164,
+        "covariance_contribution": 101.46563240707889,
+        "trace_of_covariance": {
+          "clean": 118.39331661293252,
+          "original": 105.18543774815546
+        }
+      }
+    }
+  },
+  "secondary_fid_resize_check": {
+    "n_pairs": 50,
+    "pooled_frames_per_side": 4000,
+    "standard_fid": 224.37168395978244,
+    "bilinear_antialias_true_fid": 229.7140727896856,
+    "change": 5.342388829903143,
+    "first_batch_parity_max_absolute_feature_difference": {
+      "clean": 0.0,
+      "original": 0.0
+    },
+    "scope": "Same 512px RGB frames and Inception weights; only bilinear resize antialias changes. Secondary sensitivity test."
+  },
+  "secondary_video_metric_conventions": {
+    "celeb_": {
+      "mean_frame_psnr": {
+        "n": 50,
+        "mean": 21.237907090838338
+      },
+      "psnr_of_mean_clip_mse": {
+        "n": 50,
+        "mean": 20.957642531237024
+      },
+      "sync_with_clean_audio": {
+        "n": 45,
+        "mean": 0.9494355095757379
+      },
+      "sync_with_original_audio": {
+        "n": 45,
+        "mean": 0.8784731123182509
+      },
+      "psnr_of_mse_pooled_all_pixels": 20.578620080242395
+    }
+  },
+  "descriptive_ssim_texture_check": {
+    "method": "Local clean luminance standard deviation in 8-bit intensity levels; Gaussian window 11x11, sigma 1.5. RGB SSIM averaged at positions within each group.",
+    "separate_scale_sensitivity": "Wang et al. recommend 2x2 local averaging and decimation for 512px inputs. Reported here with floating grayscale luminance and an 11x11 window; the reproduction primary stays full-resolution RGB.",
+    "scale_source": "https://ece.uwaterloo.ca/~z70wang/research/ssim/",
+    "scope": "Descriptive sensitivity on the frozen reproduction samples. Author sample composition unknown.",
+    "pooled_area_shares": {
+      "below_5": 0.6547805590387454,
+      "5_to_below_15": 0.265616498150823,
+      "at_least_15": 0.07960294281043158
+    },
+    "groups": {
+      "celeb_": {
+        "n": 50,
+        "rgb_ssim": 0.600001724113492,
+        "gray_ssim_after_2_by_2_mean_pooling": 0.847757963935407,
+        "bins": {
+          "below_5": {
+            "area_share": 0.5623713115664831,
+            "ssim": 0.49052081508237566
+          },
+          "5_to_below_15": {
+            "area_share": 0.3257319725083729,
+            "ssim": 0.6863680491799847
+          },
+          "at_least_15": {
+            "area_share": 0.11189671592514404,
+            "ssim": 0.8988187957733964
+          }
+        },
+        "ssim_at_pooled_texture_proportions": 0.575042792382469
+      },
+      "hdtf_": {
+        "n": 50,
+        "rgb_ssim": 0.5401126927903237,
+        "gray_ssim_after_2_by_2_mean_pooling": 0.8282359192945624,
+        "bins": {
+          "below_5": {
+            "area_share": 0.7471898065110077,
+            "ssim": 0.47731200296475873
+          },
+          "5_to_below_15": {
+            "area_share": 0.20550102379327312,
+            "ssim": 0.6839676549699553
+          },
+          "at_least_15": {
+            "area_share": 0.04730916969571911,
+            "ssim": 0.9070963745063826
+          }
+        },
+        "ssim_at_pooled_texture_proportions": 0.5664152543220993
+      }
+    }
+  },
+  "public_hallo_source_verification": {
+    "git_commit": "8fd7c572a3d43c2a9c1a5473219ce4fc1b6e3ed2",
+    "tracked_blobs_checked": 65,
+    "differences": [
+      {
+        "path": "hallo/models/motion_module.py",
+        "upstream_blob": "f62877d41cc4e78af9c7658f0d74d62f4122cffa",
+        "measured_blob": "f6c3ec54e7fd885471fb13fc1153f9465d9c863a"
+      }
+    ],
+    "patch": "xformers-import.patch"
+  },
+  "workers": [
+    {
+      "rc": 0,
+      "gpu": "4",
+      "uuid": "GPU-409e8a77-b7ee-ed44-a94a-d6154563eac7",
+      "start": 1795315305.0171728,
+      "end": 1795321306.760716,
+      "lease_released": true
+    },
+    {
+      "rc": 0,
+      "gpu": "5",
+      "uuid": "GPU-ee1f118e-3ad8-2a0e-f9a4-5590e335c023",
+      "start": 1795315305.8088741,
+      "end": 1795321488.8201363,
+      "lease_released": true
+    },
+    {
+      "rc": 0,
+      "gpu": "6",
+      "uuid": "GPU-82891174-645d-d7fe-9d79-d9c01b25daec",
+      "start": 1795315306.6791725,
+      "end": 1795321436.9074683,
+      "lease_released": true
+    },
+    {
+      "rc": 0,
+      "gpu": "7",
+      "uuid": "GPU-ce34e230-b803-e5d7-14d1-3ec3b35d1b82",
+      "start": 1795315307.4450493,
+      "end": 1795321490.008832,
+      "lease_released": true
+    }
+  ]
+}

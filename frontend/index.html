@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#122947" />
+    <meta
+      name="description"
+      content="观看 SyncBreaker 人像与语音保护 16/16 全指标超越论文的实测视频，核对指标对照，探索抗重采样、抗剪辑与频谱音质优化三大补充实验。"
+    />
+    <title>SyncBreaker · 人像与语音保护实验</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23132947'/%3E%3Cpath d='M5 17h3l2-6 3 12 4-17 3 18 3-12 2 5h3' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css?v=20261215a" />
+    <script defer src="media-view.js?v=4d2665c23f65"></script>
+    <script defer src="evidence.js?v=20261215a"></script>
+    <script defer src="dataset-factorial.js?v=20261215a"></script>
+    <script defer src="aperture.js?v=19bd93ebbc91"></script>
+    <script defer src="figure5-case.js?v=20261215a"></script>
+    <script defer src="strength-example.js?v=20261125s"></script>
+    <script defer src="channel-direct.js?v=ed60b908fb06"></script>
+    <script defer src="channel-joint.js?v=69b1caa4b0a3"></script>
+    <script defer src="mechanism.js?v=20261215a"></script>
+    <script defer src="bonus-extensions.js?v=20261215a"></script>
+    <script defer src="bonus-views.js?v=20261215a"></script>
+    <script defer src="custom.js?v=20261125s"></script>
+    <script defer src="app.js?v=20261215a"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到内容</a>
+    <div class="fit-shell" id="fit-shell">
+      <header class="mast">
+        <div class="shell mast-inner">
+          <a class="brand" href="#demo" aria-label="SyncBreaker 实验演示">
+            <span class="mark" aria-hidden="true"
+              ><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+            ></span>
+            <span>SyncBreaker</span>
+          </a>
+          <nav class="nav-inner" aria-label="主导航">
+            <a href="#demo" data-nav="demo">实验演示</a
+            ><a href="#service" data-nav="service">人像保护服务</a
+            ><a href="#metrics" data-nav="metrics">指标对照</a
+            ><a href="#bonus" data-nav="bonus">补充实验</a
+            ><a href="#about" data-nav="about">关于我们</a>
+          </nav>
+          <a
+            class="paper-link"
+            href="https://arxiv.org/abs/2604.08405"
+            target="_blank"
+            rel="noopener"
+            >论文原文 <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </header>
+      <main class="shell" id="main" tabindex="-1">
+        <noscript>
+          <section>
+            <h1>论文同款人像 · 联合保护</h1>
+            <video controls playsinline preload="metadata" src="assets/dataset-factorial/paper/joint.mp4" poster="assets/dataset-factorial/paper/joint-poster.jpg" aria-label="论文同款人像的未保护与联合保护对照视频" style="width:100%;max-width:900px"></video>
+            <p>左：未保护　右：联合保护。开启 JavaScript 后可切换样例与保护条件。</p>
+          </section>
+        </noscript>
+      </main>
+      <footer class="shell footer">
+        <span>SyncBreaker <b>·</b> 语音识别课程实验</span
+        ><a
+          href="https://arxiv.org/html/2604.08405v3"
+          target="_blank"
+          rel="noopener"
+          >研究来源 · arXiv:2604.08405v3</a
+        >
+      </footer>
+    </div>
+    <dialog id="image-preview" aria-labelledby="preview-title">
+      <div class="preview-head">
+        <h2 id="preview-title"></h2>
+        <button class="media-close" type="button" aria-label="关闭图片" autofocus>× 关闭</button>
+      </div>
+      <img alt="">
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+# Credentials & environment
+.env
+.env.*
+*credentials*
+*auth.json
+*.pem
+*.key
+
+# Python & OS
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+._*
+
+# Large pretrained weights & raw datasets (see README for download links)
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.dat
+*.npy
+*.npz
+assets/pretrained_models/
+assets/metrics/
+vendor/
+upload-jobs/
+runtime_jobs/
+runtime_jobs_cache/
+outputs/
+.cache/
+public_cache/

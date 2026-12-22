@@ -1,0 +1,110 @@
+{
+  "celeb_149675": {
+    "confidence": 0.6985244750976562,
+    "distance": 12.503260612487793,
+    "offset_frames": 15,
+    "windows": 75,
+    "crop_method": "protected_interpolated",
+    "protected_detected_frames": 73,
+    "total_frames": 80
+  },
+  "celeb_180714": {
+    "confidence": 1.0373172760009766,
+    "distance": 13.607292175292969,
+    "offset_frames": 15,
+    "windows": 75,
+    "crop_method": "paired_clean_boxes_for_gaps",
+    "protected_detected_frames": 0,
+    "total_frames": 80
+  },
+  "celeb_129604": {
+    "confidence": 0.7601728439331055,
+    "distance": 13.850247383117676,
+    "offset_frames": 15,
+    "windows": 75,
+    "crop_method": "protected_interpolated",
+    "protected_detected_frames": 77,
+    "total_frames": 80
+  },
+  "celeb_137022": {
+    "confidence": 0.5943403244018555,
+    "distance": 12.868582725524902,
+    "offset_frames": 13,
+    "windows": 75,
+    "crop_method": "protected_interpolated",
+    "protected_detected_frames": 79,
+    "total_frames": 80
+  },
+  "celeb_028519": {
+    "confidence": 0.3141164779663086,
+    "distance": 15.80370807647705,
+    "offset_frames": 15,
+    "windows": 75,
+    "crop_method": "paired_clean_boxes_for_gaps",
+    "protected_detected_frames": 0,
+    "total_frames": 80
+  },
+  "hdtf_BillPascrell_005": {
+    "confidence": 1.080155372619629,
+    "distance": 13.651814460754395,
+    "offset_frames": 15,
+    "windows": 75,
+    "crop_method": "paired_clean_boxes_for_gaps",
+    "protected_detected_frames": 1,
+    "total_frames": 80
+  },
+  "hdtf_LamarAlexander_004": {
+    "confidence": 0.7018556594848633,
+    "distance": 12.153738975524902,
+    "offset_frames": 15,
+    "windows": 75,
+    "crop_method": "protected_interpolated",
+    "protected_detected_frames": 68,
+    "total_frames": 80
+  },
+  "hdtf_TerriSewell_023": {
+    "confidence": 0.6772985458374023,
+    "distance": 12.000848770141602,
+    "offset_frames": 15,
+    "windows": 75,
+    "crop_method": "protected_interpolated",
+    "protected_detected_frames": 79,
+    "total_frames": 80
+  },
+  "hdtf_JoeCrowley0_010": {
+    "confidence": 0.5410938262939453,
+    "distance": 11.911046981811523,
+    "offset_frames": 15,
+    "windows": 75,
+    "crop_method": "protected_interpolated",
+    "protected_detected_frames": 62,
+    "total_frames": 80
+  },
+  "hdtf_ChuckSchumer1_012": {
+    "confidence": 0.4257316589355469,
+    "distance": 12.976683616638184,
+    "offset_frames": -10,
+    "windows": 75,
+    "crop_method": "protected_interpolated",
+    "protected_detected_frames": 75,
+    "total_frames": 80
+  },
+  "hdtf_Radio48_006": {
+    "confidence": 0.5708370208740234,
+    "distance": 13.522887229919434,
+    "offset_frames": -15,
+    "windows": 75,
+    "crop_method": "protected_interpolated",
+    "protected_detected_frames": 57,
+    "total_frames": 80
+  },
+  "hdtf_CedricRichmond_014": {
+    "confidence": 0.9577541351318359,
+    "distance": 11.101064682006836,
+    "offset_frames": -15,
+    "windows": 75,
+    "crop_method": "protected_interpolated",
+    "protected_detected_frames": 28,
+    "total_frames": 80
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "说明": "SyncBreaker v3 图 5 左上输入肖像，经整图像素匹配核实。",
+  "论文图5": "https://arxiv.org/html/2604.08405v3#S2.F5",
+  "图5原图": "https://arxiv.org/html/2604.08405v3/samples/qual.png",
+  "图5尺寸": [
+    1900,
+    530
+  ],
+  "参考裁片左上与右下坐标_右下不含": [
+    60,
+    40,
+    151,
+    131
+  ],
+  "参考裁片像素": [
+    91,
+    91
+  ],
+  "CelebAMask-HQ标准编号": 5,
+  "原CelebA文件名": "000615.jpg",
+  "官方包内映射行": "5  614  000615.jpg",
+  "映射包内文件": "CelebAMask-HQ/CelebA-HQ-to-CelebA-mapping.txt",
+  "映射包镜像": "https://huggingface.co/datasets/RichardErkhov/celebamask-hq/blob/179adf52815eb63fe3dd497eaa8d13e9088304ab/CelebAMask-HQ.zip",
+  "来源": "https://huggingface.co/datasets/harpreetsahota/celebamask-hq/resolve/104c62424cac2a283f081c40a321af08875eb649/data/data_0/5.jpg",
+  "本站文件": "fig5-celebahq-00005.jpg",
+  "原图像素": [
+    1024,
+    1024
+  ],
+  "SHA256": "6ebd6cb49831ddb217d8b17a2fb96ecf599d55c764db27701123698ba47d3a38",
+  "整图核验": {
+    "方法": "原图按LANCZOS缩至91×91，与论文裁片逐RGB像素比较，含图边界。",
+    "RGB全图相关系数": 0.955385,
+    "每通道平均绝对误差_0到255": 6.7774
+  },
+  "独立检索": [
+    {
+      "数据集": "https://huggingface.co/datasets/BeibeiLim/celeba_hq_64/tree/fba42e887bd7f8ad234d818f2280250a26ca92dc",
+      "候选数": 30000,
+      "该镜像文件名": "29419.jpg",
+      "方法": "统一缩至24×24，搜索整图、中心裁剪及镜像；最佳结果为原方向整图。",
+      "第一名平均像素误差": 4.852,
+      "第二名平均像素误差": 20.104
+    },
+    {
+      "数据集": "https://huggingface.co/datasets/sandorvasas/celeba-hq-128/tree/b9106b20ab7e62b808e74e3f051881d1e1c4c869",
+      "候选数": 30000,
+      "该镜像文件名": "000005.jpg",
+      "方法": "统一缩至24×24并计算RGB平均像素绝对差。",
+      "第一名平均像素误差": 3.87,
+      "第二名平均像素误差": 19.344
+    }
+  ],
+  "音频": "本次检索确认人像来源。作者示例的原始驱动音频待核实。",
+  "包内原图复核": {
+    "压缩包": "https://huggingface.co/datasets/RichardErkhov/celebamask-hq/blob/179adf52815eb63fe3dd497eaa8d13e9088304ab/CelebAMask-HQ.zip",
+    "成员": "CelebAMask-HQ/CelebA-HQ-img/5.jpg",
+    "与本站文件字节完全一致": true
+  }
+}

@@ -1,0 +1,1023 @@
+{
+  "comparison": "One previously archived alternative; same clean reference, audio, model and evaluation.",
+  "ci_scope": "Within-reproduction paired video or portrait resampling; paper sample identities unavailable.",
+  "groups": {
+    "CelebA-HQ--LibriSpeech": {
+      "n": 50,
+      "pairs": 50,
+      "frames_each": 4000,
+      "missing_render_ids": [],
+      "metrics": {
+        "i_psnr": {
+          "baseline": 28.07545422494434,
+          "candidate": 29.001945455594264,
+          "baseline_n": 50,
+          "candidate_n": 50,
+          "common_n": 50,
+          "common_baseline": 28.07545422494434,
+          "common_candidate": 29.001945455594267,
+          "paired_delta": 0.9264912306499252,
+          "paired_delta_percentile_95": [
+            0.8995912701835633,
+            0.9530674135107395
+          ],
+          "higher": 50,
+          "lower": 0
+        },
+        "i_ssim": {
+          "baseline": 0.6000017241134918,
+          "candidate": 0.6523236738319409,
+          "baseline_n": 50,
+          "candidate_n": 50,
+          "common_n": 50,
+          "common_baseline": 0.6000017241134918,
+          "common_candidate": 0.6523236738319409,
+          "paired_delta": 0.052321949718449,
+          "paired_delta_percentile_95": [
+            0.050483597452138054,
+            0.05417028001291146
+          ],
+          "higher": 50,
+          "lower": 0
+        },
+        "v_psnr": {
+          "baseline": 21.23790687550948,
+          "candidate": 21.372032244308553,
+          "baseline_n": 50,
+          "candidate_n": 50,
+          "common_n": 50,
+          "common_baseline": 21.23790687550948,
+          "common_candidate": 21.372032244308556,
+          "paired_delta": 0.13412536879907472,
+          "paired_delta_percentile_95": [
+            0.09415796097353091,
+            0.17754273195482775
+          ],
+          "higher": 43,
+          "lower": 7
+        },
+        "v_ssim": {
+          "baseline": 0.5048892876207829,
+          "candidate": 0.5315021153241396,
+          "baseline_n": 50,
+          "candidate_n": 50,
+          "common_n": 50,
+          "common_baseline": 0.5048892876207828,
+          "common_candidate": 0.5315021153241396,
+          "paired_delta": 0.026612827703356753,
+          "paired_delta_percentile_95": [
+            0.023079168575815864,
+            0.03014640711862595
+          ],
+          "higher": 49,
+          "lower": 1
+        },
+        "m_lmd512": {
+          "baseline": 4.967565415212974,
+          "candidate": 4.8505002494457425,
+          "baseline_n": 49,
+          "candidate_n": 49,
+          "common_n": 49,
+          "common_baseline": 4.967565415212974,
+          "common_candidate": 4.8505002494457425,
+          "paired_delta": -0.11706516576723176,
+          "paired_delta_percentile_95": [
+            -0.2590834129968577,
+            0.035235682144974856
+          ],
+          "higher": 18,
+          "lower": 31
+        },
+        "sync": {
+          "baseline": 0.8784731123182509,
+          "candidate": 0.9451054009524259,
+          "baseline_n": 45,
+          "candidate_n": 44,
+          "common_n": 42,
+          "common_baseline": 0.8864112581525531,
+          "common_candidate": 0.9512814113071987,
+          "paired_delta": 0.06487015315464564,
+          "paired_delta_percentile_95": [
+            -0.012090371336255755,
+            0.14229622852234605
+          ],
+          "higher": 22,
+          "lower": 20
+        }
+      },
+      "fid": {
+        "baseline": 224.37168395978796,
+        "candidate": 205.49229457645373,
+        "delta": -18.879389383334228,
+        "loo_cases": [
+          {
+            "id": "celeb_062954",
+            "baseline": 223.47048900268175,
+            "candidate": 205.09718053080815,
+            "delta": -18.3733084718736
+          },
+          {
+            "id": "celeb_123214",
+            "baseline": 225.98802482611126,
+            "candidate": 207.34916240900054,
+            "delta": -18.638862417110715
+          },
+          {
+            "id": "celeb_041166",
+            "baseline": 224.04355995012702,
+            "candidate": 205.3134276966802,
+            "delta": -18.73013225344681
+          },
+          {
+            "id": "celeb_021886",
+            "baseline": 225.23205903351658,
+            "candidate": 206.3259006366974,
+            "delta": -18.906158396819166
+          },
+          {
+            "id": "celeb_149128",
+            "baseline": 224.75817151153217,
+            "candidate": 205.52524894154539,
+            "delta": -19.232922569986783
+          },
+          {
+            "id": "celeb_109932",
+            "baseline": 226.11332224631394,
+            "candidate": 207.52370746143595,
+            "delta": -18.589614784877995
+          },
+          {
+            "id": "celeb_036274",
+            "baseline": 224.54700821966995,
+            "candidate": 206.6138741164002,
+            "delta": -17.933134103269737
+          },
+          {
+            "id": "celeb_074934",
+            "baseline": 226.72830186067148,
+            "candidate": 208.12889830635697,
+            "delta": -18.599403554314506
+          },
+          {
+            "id": "celeb_010203",
+            "baseline": 223.6484483188283,
+            "candidate": 204.1408473118096,
+            "delta": -19.50760100701868
+          },
+          {
+            "id": "celeb_128731",
+            "baseline": 226.04318970780184,
+            "candidate": 206.37792752681074,
+            "delta": -19.665262180991107
+          },
+          {
+            "id": "celeb_023620",
+            "baseline": 227.11095648037116,
+            "candidate": 207.96038310697526,
+            "delta": -19.1505733733959
+          },
+          {
+            "id": "celeb_166212",
+            "baseline": 225.5177573497137,
+            "candidate": 206.74276211758027,
+            "delta": -18.77499523213342
+          },
+          {
+            "id": "celeb_079652",
+            "baseline": 228.03439647836373,
+            "candidate": 208.6822040324811,
+            "delta": -19.352192445882622
+          },
+          {
+            "id": "celeb_045910",
+            "baseline": 224.63223981859517,
+            "candidate": 205.6781063301878,
+            "delta": -18.954133488407365
+          },
+          {
+            "id": "celeb_113543",
+            "baseline": 223.60415455087315,
+            "candidate": 205.5348929844843,
+            "delta": -18.06926156638886
+          },
+          {
+            "id": "celeb_129187",
+            "baseline": 226.55770546859577,
+            "candidate": 207.91569802812364,
+            "delta": -18.642007440472128
+          },
+          {
+            "id": "celeb_022216",
+            "baseline": 224.37315972812445,
+            "candidate": 204.807155455597,
+            "delta": -19.566004272527437
+          },
+          {
+            "id": "celeb_119267",
+            "baseline": 226.3579177531572,
+            "candidate": 208.08646241041868,
+            "delta": -18.271455342738534
+          },
+          {
+            "id": "celeb_149675",
+            "baseline": 222.83263168964234,
+            "candidate": 204.38367925659685,
+            "delta": -18.44895243304549
+          },
+          {
+            "id": "celeb_067169",
+            "baseline": 223.26338323277048,
+            "candidate": 204.1971169104611,
+            "delta": -19.06626632230939
+          },
+          {
+            "id": "celeb_159670",
+            "baseline": 223.9510350952624,
+            "candidate": 206.81532610815123,
+            "delta": -17.135708987111173
+          },
+          {
+            "id": "celeb_046333",
+            "baseline": 223.04930702091877,
+            "candidate": 204.55478084851723,
+            "delta": -18.49452617240155
+          },
+          {
+            "id": "celeb_175803",
+            "baseline": 224.73611921608358,
+            "candidate": 205.62481466942683,
+            "delta": -19.111304546656754
+          },
+          {
+            "id": "celeb_064625",
+            "baseline": 225.756760484366,
+            "candidate": 206.94379230383933,
+            "delta": -18.812968180526667
+          },
+          {
+            "id": "celeb_103352",
+            "baseline": 225.48157050720297,
+            "candidate": 205.86516212014612,
+            "delta": -19.61640838705685
+          },
+          {
+            "id": "celeb_189692",
+            "baseline": 222.65640425861534,
+            "candidate": 204.30634037686457,
+            "delta": -18.35006388175077
+          },
+          {
+            "id": "celeb_024060",
+            "baseline": 224.48167344969136,
+            "candidate": 205.233078764389,
+            "delta": -19.24859468530235
+          },
+          {
+            "id": "celeb_032444",
+            "baseline": 223.84926128563814,
+            "candidate": 204.76874506997052,
+            "delta": -19.080516215667615
+          },
+          {
+            "id": "celeb_167619",
+            "baseline": 221.05191168288738,
+            "candidate": 203.0344027972959,
+            "delta": -18.017508885591468
+          },
+          {
+            "id": "celeb_033535",
+            "baseline": 224.1379431880947,
+            "candidate": 205.78012803502452,
+            "delta": -18.35781515307019
+          },
+          {
+            "id": "celeb_148100",
+            "baseline": 225.75835453448218,
+            "candidate": 206.3284514471054,
+            "delta": -19.429903087376772
+          },
+          {
+            "id": "celeb_164312",
+            "baseline": 223.06924062537195,
+            "candidate": 205.0357848257461,
+            "delta": -18.03345579962584
+          },
+          {
+            "id": "celeb_180714",
+            "baseline": 225.19460866884816,
+            "candidate": 206.25399251745364,
+            "delta": -18.940616151394522
+          },
+          {
+            "id": "celeb_131689",
+            "baseline": 223.2345636432355,
+            "candidate": 204.46695413668306,
+            "delta": -18.767609506552446
+          },
+          {
+            "id": "celeb_106899",
+            "baseline": 225.84384183166205,
+            "candidate": 206.36567689684267,
+            "delta": -19.478164934819375
+          },
+          {
+            "id": "celeb_062062",
+            "baseline": 224.755288749503,
+            "candidate": 205.31361604382207,
+            "delta": -19.44167270568093
+          },
+          {
+            "id": "celeb_153816",
+            "baseline": 223.7550674245588,
+            "candidate": 204.80339705903089,
+            "delta": -18.951670365527917
+          },
+          {
+            "id": "celeb_022927",
+            "baseline": 223.49712634313067,
+            "candidate": 204.4556519246827,
+            "delta": -19.04147441844796
+          },
+          {
+            "id": "celeb_029704",
+            "baseline": 224.0364508420479,
+            "candidate": 204.91815277124468,
+            "delta": -19.118298070803235
+          },
+          {
+            "id": "celeb_126574",
+            "baseline": 223.87920270344267,
+            "candidate": 205.00267259756035,
+            "delta": -18.876530105882324
+          },
+          {
+            "id": "celeb_137811",
+            "baseline": 223.74172970469274,
+            "candidate": 205.10215471264306,
+            "delta": -18.63957499204969
+          },
+          {
+            "id": "celeb_129604",
+            "baseline": 225.8053446333417,
+            "candidate": 206.8264141807598,
+            "delta": -18.978930452581892
+          },
+          {
+            "id": "celeb_058823",
+            "baseline": 225.53196039535055,
+            "candidate": 206.01877642579245,
+            "delta": -19.5131839695581
+          },
+          {
+            "id": "celeb_056001",
+            "baseline": 226.1920861991727,
+            "candidate": 207.01741455867779,
+            "delta": -19.17467164049492
+          },
+          {
+            "id": "celeb_068589",
+            "baseline": 224.83179795174175,
+            "candidate": 205.3152688633926,
+            "delta": -19.51652908834916
+          },
+          {
+            "id": "celeb_066310",
+            "baseline": 224.5274299282384,
+            "candidate": 204.90700310932687,
+            "delta": -19.62042681891154
+          },
+          {
+            "id": "celeb_137022",
+            "baseline": 226.28688627297473,
+            "candidate": 207.16180913783072,
+            "delta": -19.12507713514401
+          },
+          {
+            "id": "celeb_028519",
+            "baseline": 226.73766782940493,
+            "candidate": 207.25684258505217,
+            "delta": -19.480825244352758
+          },
+          {
+            "id": "celeb_120122",
+            "baseline": 224.0372793196679,
+            "candidate": 205.42919710294595,
+            "delta": -18.608082216721954
+          },
+          {
+            "id": "celeb_182430",
+            "baseline": 225.45295392104657,
+            "candidate": 206.54087125607526,
+            "delta": -18.912082664971308
+          }
+        ],
+        "baseline_loo": {
+          "min": 221.05191168288738,
+          "max": 228.03439647836373,
+          "se": 9.427904564349587,
+          "approx_95": [
+            205.4256004092533,
+            243.31776751032262
+          ]
+        },
+        "candidate_loo": {
+          "min": 203.0344027972959,
+          "max": 208.6822040324811,
+          "se": 8.636935517319692,
+          "approx_95": [
+            188.13572283616605,
+            222.8488663167414
+          ]
+        },
+        "delta_loo": {
+          "min": -19.665262180991107,
+          "max": -17.135708987111173,
+          "se": 3.662099844329285,
+          "approx_95": [
+            -26.238654546393203,
+            -11.520124220275253
+          ]
+        }
+      },
+      "unavailable_sync": {
+        "baseline": {
+          "celeb_149675": {
+            "face_detection_coverage": 0.5125,
+            "sync_error": "Insufficient face detections"
+          },
+          "celeb_180714": {
+            "face_detection_coverage": 0.1125,
+            "sync_error": "Insufficient face detections"
+          },
+          "celeb_129604": {
+            "face_detection_coverage": 0.725,
+            "sync_error": "Insufficient face detections"
+          },
+          "celeb_137022": {
+            "face_detection_coverage": 0.675,
+            "sync_error": "Insufficient face detections"
+          },
+          "celeb_028519": {
+            "face_detection_coverage": 0.125,
+            "sync_error": "Insufficient face detections"
+          }
+        },
+        "candidate": {
+          "celeb_189692": {
+            "face_detection_coverage": 0.3,
+            "sync_error": "Insufficient face detections"
+          },
+          "celeb_167619": {
+            "face_detection_coverage": 0.0,
+            "sync_error": "Insufficient face detections"
+          },
+          "celeb_180714": {
+            "face_detection_coverage": 0.25,
+            "sync_error": "Insufficient face detections"
+          },
+          "celeb_126574": {
+            "face_detection_coverage": 0.2125,
+            "sync_error": "Insufficient face detections"
+          },
+          "celeb_129604": {
+            "face_detection_coverage": 0.0,
+            "sync_error": "Insufficient face detections"
+          },
+          "celeb_028519": {
+            "face_detection_coverage": 0.0,
+            "sync_error": "Insufficient face detections"
+          }
+        }
+      },
+      "mouth_motion": {
+        "n": 49,
+        "smaller": 47,
+        "clean_mean": 0.1611929855988027,
+        "candidate_mean": 0.04314270983622354
+      }
+    },
+    "HDTF": {
+      "n": 50,
+      "pairs": 50,
+      "frames_each": 4000,
+      "missing_render_ids": [],
+      "metrics": {
+        "i_psnr": {
+          "baseline": 28.12830224684792,
+          "candidate": 29.18748742073348,
+          "baseline_n": 50,
+          "candidate_n": 50,
+          "common_n": 50,
+          "common_baseline": 28.128302246847916,
+          "common_candidate": 29.18748742073348,
+          "paired_delta": 1.059185173885564,
+          "paired_delta_percentile_95": [
+            1.0394942051398701,
+            1.0794902391277397
+          ],
+          "higher": 50,
+          "lower": 0
+        },
+        "i_ssim": {
+          "baseline": 0.5401126927903237,
+          "candidate": 0.6020303022244082,
+          "baseline_n": 50,
+          "candidate_n": 50,
+          "common_n": 50,
+          "common_baseline": 0.5401126927903237,
+          "common_candidate": 0.6020303022244082,
+          "paired_delta": 0.06191760943408456,
+          "paired_delta_percentile_95": [
+            0.060592959313250365,
+            0.06330602589915547
+          ],
+          "higher": 50,
+          "lower": 0
+        },
+        "v_psnr": {
+          "baseline": 21.292827770142452,
+          "candidate": 21.498639442270704,
+          "baseline_n": 50,
+          "candidate_n": 50,
+          "common_n": 50,
+          "common_baseline": 21.292827770142452,
+          "common_candidate": 21.4986394422707,
+          "paired_delta": 0.20581167212824675,
+          "paired_delta_percentile_95": [
+            0.14512435189960593,
+            0.2701785869678243
+          ],
+          "higher": 41,
+          "lower": 9
+        },
+        "v_ssim": {
+          "baseline": 0.496290300309658,
+          "candidate": 0.5323282799124719,
+          "baseline_n": 50,
+          "candidate_n": 50,
+          "common_n": 50,
+          "common_baseline": 0.496290300309658,
+          "common_candidate": 0.5323282799124718,
+          "paired_delta": 0.03603797960281372,
+          "paired_delta_percentile_95": [
+            0.03134223635774106,
+            0.04117105292920024
+          ],
+          "higher": 50,
+          "lower": 0
+        },
+        "m_lmd512": {
+          "baseline": 6.03223900874287,
+          "candidate": 5.794756523528937,
+          "baseline_n": 50,
+          "candidate_n": 50,
+          "common_n": 50,
+          "common_baseline": 6.03223900874287,
+          "common_candidate": 5.794756523528937,
+          "paired_delta": -0.23748248521393198,
+          "paired_delta_percentile_95": [
+            -0.4321813112845474,
+            -0.06517964307049053
+          ],
+          "higher": 18,
+          "lower": 32
+        },
+        "sync": {
+          "baseline": 0.8145812056785406,
+          "candidate": 0.7685446845160591,
+          "baseline_n": 43,
+          "candidate_n": 45,
+          "common_n": 40,
+          "common_baseline": 0.8041325569152832,
+          "common_candidate": 0.7807564735412598,
+          "paired_delta": -0.023376083374023436,
+          "paired_delta_percentile_95": [
+            -0.11289325416088104,
+            0.060994194746017444
+          ],
+          "higher": 16,
+          "lower": 24
+        }
+      },
+      "fid": {
+        "baseline": 306.1382744614244,
+        "candidate": 295.5067582819894,
+        "delta": -10.631516179434982,
+        "loo_cases": [
+          {
+            "id": "hdtf_DebFischer2_021",
+            "baseline": 306.7430869806659,
+            "candidate": 296.0368844450952,
+            "delta": -10.706202535570696
+          },
+          {
+            "id": "hdtf_SeanPatrickMaloney_002",
+            "baseline": 305.38676410923796,
+            "candidate": 293.42765586622846,
+            "delta": -11.959108243009496
+          },
+          {
+            "id": "hdtf_BarbaraLee1_015",
+            "baseline": 307.9813909524437,
+            "candidate": 297.91208511053776,
+            "delta": -10.06930584190593
+          },
+          {
+            "id": "hdtf_JohnKasich0_007",
+            "baseline": 304.2940111808045,
+            "candidate": 294.4478319632623,
+            "delta": -9.846179217542215
+          },
+          {
+            "id": "hdtf_BillPascrell_005",
+            "baseline": 305.8472436900287,
+            "candidate": 295.3380414773544,
+            "delta": -10.509202212674268
+          },
+          {
+            "id": "hdtf_JohnSarbanes1_007",
+            "baseline": 307.4542807392127,
+            "candidate": 297.4087958504915,
+            "delta": -10.045484888721205
+          },
+          {
+            "id": "hdtf_LamarAlexander_004",
+            "baseline": 307.75589850240596,
+            "candidate": 297.5229418097424,
+            "delta": -10.23295669266355
+          },
+          {
+            "id": "hdtf_TedLieu_005",
+            "baseline": 304.91733348148324,
+            "candidate": 295.1118671525835,
+            "delta": -9.80546632889974
+          },
+          {
+            "id": "hdtf_PeterDeFazio_002",
+            "baseline": 307.4822252790383,
+            "candidate": 297.24985208418923,
+            "delta": -10.23237319484906
+          },
+          {
+            "id": "hdtf_JohnYarmuth1_010",
+            "baseline": 302.8386576734205,
+            "candidate": 293.4926528148919,
+            "delta": -9.346004858528602
+          },
+          {
+            "id": "hdtf_RonWyden1_021",
+            "baseline": 306.70127529910764,
+            "candidate": 295.0997836832667,
+            "delta": -11.601491615840928
+          },
+          {
+            "id": "hdtf_EliotEngel_019",
+            "baseline": 306.129490826977,
+            "candidate": 296.41674446368404,
+            "delta": -9.712746363292979
+          },
+          {
+            "id": "hdtf_SheldonWhitehouse0_006",
+            "baseline": 306.684052105621,
+            "candidate": 294.8282219048916,
+            "delta": -11.855830200729372
+          },
+          {
+            "id": "hdtf_TerriSewell_023",
+            "baseline": 309.0710435820308,
+            "candidate": 298.7436042945083,
+            "delta": -10.327439287522509
+          },
+          {
+            "id": "hdtf_CarolynMaloney1_021",
+            "baseline": 307.30820568811066,
+            "candidate": 295.6276464299345,
+            "delta": -11.680559258176174
+          },
+          {
+            "id": "hdtf_JoeCrowley0_010",
+            "baseline": 304.0831929662051,
+            "candidate": 293.6504273402856,
+            "delta": -10.432765625919501
+          },
+          {
+            "id": "hdtf_LynnJenkins_007",
+            "baseline": 305.33694994039774,
+            "candidate": 294.13656590640284,
+            "delta": -11.200384033994908
+          },
+          {
+            "id": "hdtf_JerryNadler_014",
+            "baseline": 306.4403081111982,
+            "candidate": 295.22215240689064,
+            "delta": -11.218155704307549
+          },
+          {
+            "id": "hdtf_ChuckSchumer1_012",
+            "baseline": 306.95286160598124,
+            "candidate": 295.9887997239751,
+            "delta": -10.964061882006149
+          },
+          {
+            "id": "hdtf_CoryGardner0_017",
+            "baseline": 306.169547488094,
+            "candidate": 294.9697809687186,
+            "delta": -11.199766519375373
+          },
+          {
+            "id": "hdtf_JohnLewis1_017",
+            "baseline": 308.2033879247293,
+            "candidate": 297.011267643519,
+            "delta": -11.19212028121035
+          },
+          {
+            "id": "hdtf_Radio19_007",
+            "baseline": 305.7255736623663,
+            "candidate": 295.88146596720077,
+            "delta": -9.844107695165519
+          },
+          {
+            "id": "hdtf_RichardNeal1_016",
+            "baseline": 306.64136118849717,
+            "candidate": 295.7162184093623,
+            "delta": -10.925142779134887
+          },
+          {
+            "id": "hdtf_AdamKinzinger2_011",
+            "baseline": 305.97169414534494,
+            "candidate": 295.4496704954396,
+            "delta": -10.52202364990535
+          },
+          {
+            "id": "hdtf_Radio8_002",
+            "baseline": 304.320140488073,
+            "candidate": 295.040410413761,
+            "delta": -9.279730074311999
+          },
+          {
+            "id": "hdtf_MazieHirono0_015",
+            "baseline": 307.5605502077343,
+            "candidate": 296.38898387099425,
+            "delta": -11.171566336740057
+          },
+          {
+            "id": "hdtf_DebHaaland_015",
+            "baseline": 307.6429131562957,
+            "candidate": 296.0444785076605,
+            "delta": -11.598434648635248
+          },
+          {
+            "id": "hdtf_EmanuelCleaver_003",
+            "baseline": 306.4026553184274,
+            "candidate": 295.9666060750384,
+            "delta": -10.436049243388993
+          },
+          {
+            "id": "hdtf_JohnBoehner0_004",
+            "baseline": 306.9375389172545,
+            "candidate": 296.76332581495603,
+            "delta": -10.174213102298495
+          },
+          {
+            "id": "hdtf_JohnKasich3_010",
+            "baseline": 307.29005848886567,
+            "candidate": 297.1956332826596,
+            "delta": -10.09442520620604
+          },
+          {
+            "id": "hdtf_PattyMurray1_019",
+            "baseline": 306.63725437471226,
+            "candidate": 295.24240604401245,
+            "delta": -11.394848330699801
+          },
+          {
+            "id": "hdtf_PeterRoskam1_024",
+            "baseline": 306.22853624664594,
+            "candidate": 297.14504082904523,
+            "delta": -9.083495417600716
+          },
+          {
+            "id": "hdtf_FrankPallone0_013",
+            "baseline": 308.56035294772295,
+            "candidate": 297.1550958799007,
+            "delta": -11.40525706782222
+          },
+          {
+            "id": "hdtf_Radio57_008",
+            "baseline": 304.80519979684647,
+            "candidate": 292.6896078736916,
+            "delta": -12.115591923154852
+          },
+          {
+            "id": "hdtf_DougJones_023",
+            "baseline": 302.58814141115886,
+            "candidate": 294.97543428624016,
+            "delta": -7.6127071249187
+          },
+          {
+            "id": "hdtf_KathyCastor1_025",
+            "baseline": 307.90967123101694,
+            "candidate": 297.4737921982569,
+            "delta": -10.435879032760056
+          },
+          {
+            "id": "hdtf_KristiNoem1_002",
+            "baseline": 308.4428418630044,
+            "candidate": 297.6901521186462,
+            "delta": -10.752689744358179
+          },
+          {
+            "id": "hdtf_JoniErnst0_006",
+            "baseline": 305.75488060458605,
+            "candidate": 295.5736071023841,
+            "delta": -10.181273502201975
+          },
+          {
+            "id": "hdtf_DuncanHunter_011",
+            "baseline": 305.4600595158598,
+            "candidate": 294.99897951470587,
+            "delta": -10.46108000115396
+          },
+          {
+            "id": "hdtf_RaulRuiz_003",
+            "baseline": 305.51022980904986,
+            "candidate": 295.14225250126185,
+            "delta": -10.36797730778801
+          },
+          {
+            "id": "hdtf_JebHensarling1_029",
+            "baseline": 305.82344567165035,
+            "candidate": 294.6394660562321,
+            "delta": -11.183979615418252
+          },
+          {
+            "id": "hdtf_Radio48_006",
+            "baseline": 305.38527979117686,
+            "candidate": 294.83838622038223,
+            "delta": -10.546893570794623
+          },
+          {
+            "id": "hdtf_KellyAyotte_030",
+            "baseline": 306.0337434302062,
+            "candidate": 295.86175524103663,
+            "delta": -10.171988189169554
+          },
+          {
+            "id": "hdtf_ZoeLofgren_011",
+            "baseline": 309.0502128867799,
+            "candidate": 298.2208524678984,
+            "delta": -10.829360418881492
+          },
+          {
+            "id": "hdtf_AmyKlobuchar1_015",
+            "baseline": 308.2687245858977,
+            "candidate": 295.8483371722154,
+            "delta": -12.420387413682306
+          },
+          {
+            "id": "hdtf_BenCardin0_017",
+            "baseline": 308.90646146599147,
+            "candidate": 297.4926107665849,
+            "delta": -11.413850699406566
+          },
+          {
+            "id": "hdtf_CedricRichmond_014",
+            "baseline": 307.021276685212,
+            "candidate": 296.6248625532491,
+            "delta": -10.3964141319629
+          },
+          {
+            "id": "hdtf_Radio18_005",
+            "baseline": 305.39494967152325,
+            "candidate": 295.1138258884074,
+            "delta": -10.281123783115845
+          },
+          {
+            "id": "hdtf_TomCarper_008",
+            "baseline": 306.52094509468674,
+            "candidate": 295.3202643526097,
+            "delta": -11.200680742077054
+          },
+          {
+            "id": "hdtf_BarbaraLee0_022",
+            "baseline": 306.84949217900737,
+            "candidate": 296.111342806648,
+            "delta": -10.738149372359374
+          }
+        ],
+        "baseline_loo": {
+          "min": 302.58814141115886,
+          "max": 309.0710435820308,
+          "se": 10.131422879817999,
+          "approx_95": [
+            285.7784179252575,
+            326.49813099759126
+          ]
+        },
+        "candidate_loo": {
+          "min": 292.6896078736916,
+          "max": 298.7436042945083,
+          "se": 9.08818318411811,
+          "approx_95": [
+            277.2433704046913,
+            313.7701461592875
+          ]
+        },
+        "delta_loo": {
+          "min": -12.420387413682306,
+          "max": -7.6127071249187,
+          "se": 5.9466868103144135,
+          "approx_95": [
+            -22.58183073640589,
+            1.318798377535927
+          ]
+        }
+      },
+      "unavailable_sync": {
+        "baseline": {
+          "hdtf_BillPascrell_005": {
+            "face_detection_coverage": 0.0,
+            "sync_error": "Insufficient face detections"
+          },
+          "hdtf_LamarAlexander_004": {
+            "face_detection_coverage": 0.475,
+            "sync_error": "Insufficient face detections"
+          },
+          "hdtf_TerriSewell_023": {
+            "face_detection_coverage": 0.5125,
+            "sync_error": "Insufficient face detections"
+          },
+          "hdtf_JoeCrowley0_010": {
+            "face_detection_coverage": 0.45,
+            "sync_error": "Insufficient face detections"
+          },
+          "hdtf_ChuckSchumer1_012": {
+            "face_detection_coverage": 0.5625,
+            "sync_error": "Insufficient face detections"
+          },
+          "hdtf_Radio48_006": {
+            "face_detection_coverage": 0.4625,
+            "sync_error": "Insufficient face detections"
+          },
+          "hdtf_CedricRichmond_014": {
+            "face_detection_coverage": 0.025,
+            "sync_error": "Insufficient face detections"
+          }
+        },
+        "candidate": {
+          "hdtf_BillPascrell_005": {
+            "face_detection_coverage": 0.05,
+            "sync_error": "Insufficient face detections"
+          },
+          "hdtf_JohnYarmuth1_010": {
+            "face_detection_coverage": 0.2,
+            "sync_error": "Insufficient face detections"
+          },
+          "hdtf_JoeCrowley0_010": {
+            "face_detection_coverage": 0.0,
+            "sync_error": "Insufficient face detections"
+          },
+          "hdtf_JohnBoehner0_004": {
+            "face_detection_coverage": 0.35,
+            "sync_error": "Insufficient face detections"
+          },
+          "hdtf_JebHensarling1_029": {
+            "face_detection_coverage": 0.55,
+            "sync_error": "Insufficient face detections"
+          }
+        }
+      },
+      "mouth_motion": {
+        "n": 50,
+        "smaller": 49,
+        "clean_mean": 0.11659189187882489,
+        "candidate_mean": 0.03457077612597679
+      }
+    }
+  },
+  "paper_targets": {
+    "CelebA-HQ--LibriSpeech": {
+      "fid": 210.43,
+      "sync": 0.85,
+      "v_psnr": 19.98,
+      "v_ssim": 0.46,
+      "m_lmd512": 6.26,
+      "i_psnr": 29.56,
+      "i_ssim": 0.69,
+      "snr": 24.86,
+      "pesq": 1.63
+    },
+    "HDTF": {
+      "fid": 204.28,
+      "sync": 1.07,
+      "v_psnr": 22.98,
+      "v_ssim": 0.56,
+      "m_lmd512": 3.68,
+      "i_psnr": 29.59,
+      "i_ssim": 0.66,
+      "snr": 26.53,
+      "pesq": 2.45
+    }
+  },
+  "paper": "https://arxiv.org/html/2604.08405v3#S4.SS2"
+}

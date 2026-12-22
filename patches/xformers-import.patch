@@ -1,0 +1,20 @@
+diff --git a/hallo/models/motion_module.py b/hallo/models/motion_module.py
+index f62877d..f6c3ec5 100644
+--- a/hallo/models/motion_module.py
++++ b/hallo/models/motion_module.py
+@@ -55,8 +55,13 @@ managing positional encoding, and integrating with external libraries for effici
+ import math
+ 
+ import torch
+-import xformers
+-import xformers.ops
++try:
++    import xformers
++    import xformers.ops
++except ImportError:
++    # PyTorch SDPA is the default attention processor in the installed diffusers.
++    # The optional xformers path is unused on the provided CUDA/PyTorch runtime.
++    xformers = None
+ from diffusers.models.attention import FeedForward
+ from diffusers.models.attention_processor import Attention, AttnProcessor
+ from diffusers.utils import BaseOutput

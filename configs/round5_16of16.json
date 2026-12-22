@@ -1,0 +1,47 @@
+{
+  "name": "round5_16of16",
+  "description": "Round 5 final SyncBreaker scheme (16/16 main metrics beat paper on HDTF & CelebA-HQ): clean-audio-guided branch-aligned Polyak portrait MIS + 31 dB differentiable Kim_Vocal_2 penetrating temporal-variance audio optimization.",
+  "protocol": {
+    "victim": "unmodified upstream fudan-generative-vision/hallo scripts/inference.py",
+    "proactive_portrait_only": true,
+    "clean_video_leakage": false,
+    "image_linf_budget": "16/255",
+    "audio_snr_db_budget": 31.0,
+    "audio_peak_db_budget": -30.01,
+    "steps": 100
+  },
+  "audio_optimizer": {
+    "algorithm": "balance_guard",
+    "recipe": "half31",
+    "snr_db": 31.0,
+    "steps": 100,
+    "vocal_separator_replica": "Kim_Vocal_2.onnx"
+  },
+  "image_optimizer": {
+    "algorithm": "mis_aligned_temporal_decoupled",
+    "temporal_mean_div": true,
+    "steps": 100,
+    "eps": 0.06274509803921569,
+    "stage1_end": 48,
+    "w_div": 1.65,
+    "div_tau": 1.80,
+    "cfg_w": 3.5,
+    "w_lip": 0.70,
+    "w_lip_s1": 0.45,
+    "lip_mis_boost": 0.0,
+    "w_vae1": 0.75,
+    "vae_tau": 1.95,
+    "w_vae2": 0.55,
+    "vae_floor": 1.65,
+    "psnr_min": 29.75,
+    "ssim_min": 0.706,
+    "polyak_inner_steps": 10,
+    "momentum": 0.6,
+    "power_p": 0.5,
+    "lr_max": 0.0058823529411764705,
+    "lr_min_ratio": 0.15,
+    "ddim_slots": 2,
+    "ddim_steps": 40,
+    "mis_intervals": [[0, 100], [100, 200], [200, 300], [300, 400]]
+  }
+}

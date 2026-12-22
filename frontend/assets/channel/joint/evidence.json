@@ -1,0 +1,869 @@
+{
+  "protocol": "Three fixed display inputs, paired by subject, speech, optimizer waveform, seed and Hallo settings. Joint mode adds the existing MIS portrait. Only audio undergoes 16 kHz to 8 kHz to 16 kHz conversion. Each scored video has 80 native RGB frames at 25 fps. SyncNet confidence is scored against its driving audio. Mouth opening is the 90th minus the 10th percentile of inner-lip height divided by mouth width using dlib. Lower values indicate less synchrony and smaller opening variation respectively.",
+  "samples": {
+    "paper": {
+      "audio": {
+        "direct": {
+          "sample": "paper_figure5",
+          "method": "direct",
+          "protection": "audio",
+          "frameSha256": "8ab6768f2041ad72c4bfcc42d9c1185d891a0c14114f92ec5aae2dd63aa95653",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "f6ee3306cd9ced23f0b1982d0104a5f1a49db14f3a80cc3e96170b6a2baaed2b",
+          "audioSha256": "bf6ca8efa27a1fd39259d29188848e8d79162c665575a9a13f2f91f9c0fc4864",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 2.359651565551758,
+            "distance": 10.942468643188477,
+            "offset_frames": -1,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.11238674119406264
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25
+        },
+        "baseline": {
+          "sample": "paper_figure5",
+          "method": "baseline",
+          "protection": "audio",
+          "frameSha256": "2f1c50a90db374f7fc9939a1185e3776ae5a6d946f98499b0cde16f7cd9aa559",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "f6ee3306cd9ced23f0b1982d0104a5f1a49db14f3a80cc3e96170b6a2baaed2b",
+          "audioSha256": "754f603becf49570a1483e02a3a455c1ce135b435e6822e1b493f6fead41c87b",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 5.091126441955566,
+            "distance": 8.698578834533691,
+            "offset_frames": -2,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.052935882656663165
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25
+        },
+        "single": {
+          "sample": "paper_figure5",
+          "method": "single",
+          "protection": "audio",
+          "frameSha256": "bdca81b45967b6ae19595a2cf6f78ca756571f0890740a1722bc4a176f3efa10",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "f6ee3306cd9ced23f0b1982d0104a5f1a49db14f3a80cc3e96170b6a2baaed2b",
+          "audioSha256": "5dd83225aaea3bc82afdc88b8f890b44e0f8edc6a0fdf842bdf0b9618daef65e",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 2.379631996154785,
+            "distance": 10.862374305725098,
+            "offset_frames": -2,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.15006457953745564
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25
+        },
+        "dual": {
+          "sample": "paper_figure5",
+          "method": "dual",
+          "protection": "audio",
+          "frameSha256": "ac81fc3fa0aa6e71ff5da71603928243be9cc909355b0ffbafcc9d93e8797b7d",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "f6ee3306cd9ced23f0b1982d0104a5f1a49db14f3a80cc3e96170b6a2baaed2b",
+          "audioSha256": "f051bab3acfa7c00e7eecb12de827b649d2ada9945de03f13da7cf0d8f02c4de",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 1.8147716522216797,
+            "distance": 11.112010955810547,
+            "offset_frames": -2,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.1447274915836902
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25
+        },
+        "lowband": {
+          "sample": "paper_figure5",
+          "method": "lowband",
+          "protection": "audio",
+          "frameSha256": "83ddebecbec95af68e5cc33a356dbc7c5c8db0c4769adec208b9e3ae38ff7e70",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "f6ee3306cd9ced23f0b1982d0104a5f1a49db14f3a80cc3e96170b6a2baaed2b",
+          "audioSha256": "58360df9de0ff51e4c9818554eb8587cf07d48f43ea3d6e11660599362637147",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 3.831923484802246,
+            "distance": 9.531599044799805,
+            "offset_frames": -2,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.12733434754163941
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25
+        }
+      },
+      "joint": {
+        "direct": {
+          "sample": "paper_figure5",
+          "method": "direct",
+          "protection": "joint",
+          "frameSha256": "870e6f9b43350f20b6f94b79e2276b9d3f86b21ae86ed834d60096eb7f2db6fa",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "ad865a35ca1e001a90ba393c7bcd5915e53a3f99af6527918bc3a1e1b5d11624",
+          "audioSha256": "bf6ca8efa27a1fd39259d29188848e8d79162c665575a9a13f2f91f9c0fc4864",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 0.8106527328491211,
+            "distance": 12.465272903442383,
+            "offset_frames": 15,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.031624779052055824
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25
+        },
+        "baseline": {
+          "sample": "paper_figure5",
+          "method": "baseline",
+          "protection": "joint",
+          "frameSha256": "fdb59d5dae00f66d7fb7cdc3490f9a61452c6fec1f387089a8fad83cba76aba2",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "ad865a35ca1e001a90ba393c7bcd5915e53a3f99af6527918bc3a1e1b5d11624",
+          "audioSha256": "754f603becf49570a1483e02a3a455c1ce135b435e6822e1b493f6fead41c87b",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 1.4565820693969727,
+            "distance": 11.255843162536621,
+            "offset_frames": -2,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.040317835409950924
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25,
+          "leftFrameSha256": "870e6f9b43350f20b6f94b79e2276b9d3f86b21ae86ed834d60096eb7f2db6fa",
+          "clipSha256": "dc2473a32a84ef66c67a7a486e2efddd31dbdff8bf6cee256946f765b9b76879",
+          "posterSha256": "5b50d7e428b9d75071c80ab4adea752ea5c219a160060a6188f802f7bc595fb5"
+        },
+        "single": {
+          "sample": "paper_figure5",
+          "method": "single",
+          "protection": "joint",
+          "frameSha256": "3b889caded6046849a0ec354607a081934f1811fefa7d247611ab85e809cb97f",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "ad865a35ca1e001a90ba393c7bcd5915e53a3f99af6527918bc3a1e1b5d11624",
+          "audioSha256": "5dd83225aaea3bc82afdc88b8f890b44e0f8edc6a0fdf842bdf0b9618daef65e",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 0.6074066162109375,
+            "distance": 11.942859649658203,
+            "offset_frames": 15,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.02994882182583617
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25,
+          "leftFrameSha256": "fdb59d5dae00f66d7fb7cdc3490f9a61452c6fec1f387089a8fad83cba76aba2",
+          "clipSha256": "df49c328fa58c95a2c0a0679da46019bc9be3d45c744c6e72235d33887b30fef",
+          "posterSha256": "799c77b433477098f80e6a07d8c8edf41d69b63d80a7fd059c9179f5b3e7bdd0"
+        },
+        "dual": {
+          "sample": "paper_figure5",
+          "method": "dual",
+          "protection": "joint",
+          "frameSha256": "a68e34f6f481af25530ea0749f6ff47d7d99f1a20f279201a5253477404de589",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "ad865a35ca1e001a90ba393c7bcd5915e53a3f99af6527918bc3a1e1b5d11624",
+          "audioSha256": "f051bab3acfa7c00e7eecb12de827b649d2ada9945de03f13da7cf0d8f02c4de",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 0.7276906967163086,
+            "distance": 11.601920127868652,
+            "offset_frames": 15,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.032382174506490516
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25,
+          "leftFrameSha256": "fdb59d5dae00f66d7fb7cdc3490f9a61452c6fec1f387089a8fad83cba76aba2",
+          "clipSha256": "32dc6f170db1e8ccde08d03eb9f984133c6b9db5d46683c5cec7fe90396c93d4",
+          "posterSha256": "9e1b6f1ed0537c0c9bb8957441380a8f7c550b8bc047b270d23c7fe2e037bcdf"
+        },
+        "lowband": {
+          "sample": "paper_figure5",
+          "method": "lowband",
+          "protection": "joint",
+          "frameSha256": "82f6bc19969acbc3dabd88a5dab6b0fad9b31d3f3733640cf57a967a8091a3a8",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "ad865a35ca1e001a90ba393c7bcd5915e53a3f99af6527918bc3a1e1b5d11624",
+          "audioSha256": "58360df9de0ff51e4c9818554eb8587cf07d48f43ea3d6e11660599362637147",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 1.0361146926879883,
+            "distance": 12.051265716552734,
+            "offset_frames": -12,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.03438777965241156
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25,
+          "leftFrameSha256": "fdb59d5dae00f66d7fb7cdc3490f9a61452c6fec1f387089a8fad83cba76aba2",
+          "clipSha256": "8f06b3748e02f355e713e439821cc46bbd1627fc5838c62cac59b9effd4af002",
+          "posterSha256": "1f4926bf0d5f71303dff94d2db04ddffa44cb5e951fca7701853c42fa56a0f60"
+        }
+      },
+      "comparison": {
+        "baseline": {
+          "clipSha256": "d3f1db1466bc3189fd41fc09913838569d9c5d5e2ad3e722b2b50d0c5c3c8855",
+          "posterSha256": "d410dd37e71990a1ead9d220ca70f871aca20bccb18bba3e3749af61b05afa69",
+          "leftFrameSha256": "2f1c50a90db374f7fc9939a1185e3776ae5a6d946f98499b0cde16f7cd9aa559",
+          "rightFrameSha256": "fdb59d5dae00f66d7fb7cdc3490f9a61452c6fec1f387089a8fad83cba76aba2",
+          "audioSha256": "754f603becf49570a1483e02a3a455c1ce135b435e6822e1b493f6fead41c87b"
+        },
+        "single": {
+          "clipSha256": "ec53c248b777dfc6c61847dd3d4d3013101811e54bf062dcb5d0dd10b43d420d",
+          "posterSha256": "efd722e326379f6feceae535ab20cf106886c499ca13eec495333a8fbfc34f41",
+          "leftFrameSha256": "bdca81b45967b6ae19595a2cf6f78ca756571f0890740a1722bc4a176f3efa10",
+          "rightFrameSha256": "3b889caded6046849a0ec354607a081934f1811fefa7d247611ab85e809cb97f",
+          "audioSha256": "5dd83225aaea3bc82afdc88b8f890b44e0f8edc6a0fdf842bdf0b9618daef65e"
+        },
+        "dual": {
+          "clipSha256": "6b621c7069b63bac8584e63567254ed112471cd384566403e4db0f287113ca92",
+          "posterSha256": "a5adeabbc1b3c20b8b9840bf0bf0e436f51c5ebbd9651741e314abb8676f8c2a",
+          "leftFrameSha256": "ac81fc3fa0aa6e71ff5da71603928243be9cc909355b0ffbafcc9d93e8797b7d",
+          "rightFrameSha256": "a68e34f6f481af25530ea0749f6ff47d7d99f1a20f279201a5253477404de589",
+          "audioSha256": "f051bab3acfa7c00e7eecb12de827b649d2ada9945de03f13da7cf0d8f02c4de"
+        },
+        "lowband": {
+          "clipSha256": "938a159d5dc80229619cb0b1a26713540f420a28985e2eb94c18f25175559f3d",
+          "posterSha256": "af0d5c45aefd31e28550242142420226a2cade1388fb5d71e50c5c044105d992",
+          "leftFrameSha256": "83ddebecbec95af68e5cc33a356dbc7c5c8db0c4769adec208b9e3ae38ff7e70",
+          "rightFrameSha256": "82f6bc19969acbc3dabd88a5dab6b0fad9b31d3f3733640cf57a967a8091a3a8",
+          "audioSha256": "58360df9de0ff51e4c9818554eb8587cf07d48f43ea3d6e11660599362637147"
+        }
+      }
+    },
+    "hdtf": {
+      "audio": {
+        "direct": {
+          "sample": "hdtf_DebFischer2_021",
+          "method": "direct",
+          "protection": "audio",
+          "frameSha256": "78247720df19d10c8f8973d9cfabdc0aff106a253a84147243c31676054ace49",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "e2d75f773b6300acc9b74f66fab44283ca807e689865bbd6c838151347adf79e",
+          "audioSha256": "5e3280b62bc39e3da7e32b6ef1ae811fe2a0598946955abb2d57b00e581d485f",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 2.6521968841552734,
+            "distance": 11.003579139709473,
+            "offset_frames": -4,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.1888752771456482
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25
+        },
+        "baseline": {
+          "sample": "hdtf_DebFischer2_021",
+          "method": "baseline",
+          "protection": "audio",
+          "frameSha256": "50349717674ba2cd3779bce8cab4fb7b0d82887a1a5545f0fd4a8d23b076b46d",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "e2d75f773b6300acc9b74f66fab44283ca807e689865bbd6c838151347adf79e",
+          "audioSha256": "283a62b31bb5fdc2cfe1ac17bb40aa90753fb7a5f4300ca482d7678ea7203123",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 4.960916519165039,
+            "distance": 8.403972625732422,
+            "offset_frames": -2,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.17068536367010545
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25
+        },
+        "single": {
+          "sample": "hdtf_DebFischer2_021",
+          "method": "single",
+          "protection": "audio",
+          "frameSha256": "8c1c10a42b9751a7a1ca5814bd06832aebbdcbf140d54a995c79e68f3f7dae0e",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "e2d75f773b6300acc9b74f66fab44283ca807e689865bbd6c838151347adf79e",
+          "audioSha256": "487e3bf25e18b95f0b3391808c3cd4e0f0977955b39e05136bf75d83c53a79cc",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 4.431129455566406,
+            "distance": 9.236150741577148,
+            "offset_frames": -2,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.20597316461268866
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25
+        },
+        "dual": {
+          "sample": "hdtf_DebFischer2_021",
+          "method": "dual",
+          "protection": "audio",
+          "frameSha256": "59513a068317d7773fce7803aa21794c7e5d5c507a3c8ddc3f933958b80cad12",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "e2d75f773b6300acc9b74f66fab44283ca807e689865bbd6c838151347adf79e",
+          "audioSha256": "02c138fa410fba4ea7f4695b35d6dce0193725ea7b505ed5c9d16d1d214f8416",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 2.9271955490112305,
+            "distance": 10.261876106262207,
+            "offset_frames": -2,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.1107347264265853
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25
+        },
+        "lowband": {
+          "sample": "hdtf_DebFischer2_021",
+          "method": "lowband",
+          "protection": "audio",
+          "frameSha256": "e35c5a12aef9f54bb45f288a0561c282853218cc585d0e61cb0a7c6ca668b12c",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "e2d75f773b6300acc9b74f66fab44283ca807e689865bbd6c838151347adf79e",
+          "audioSha256": "457b4e1105f5d1af1a2c11abec1c12a16cbcedf00af9d015aac06611290f58a9",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 3.8798160552978516,
+            "distance": 9.520033836364746,
+            "offset_frames": -2,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.1986846086023974
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25
+        }
+      },
+      "joint": {
+        "direct": {
+          "sample": "hdtf_DebFischer2_021",
+          "method": "direct",
+          "protection": "joint",
+          "frameSha256": "45d1dc360c4032d6dc7bcb5f872cfacd89772a3bc51c54ecbbf2d8d2c310530f",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "93e433d631c9948908c47a87ed201dcf001cab890480276d82f360f791b3d12a",
+          "audioSha256": "5e3280b62bc39e3da7e32b6ef1ae811fe2a0598946955abb2d57b00e581d485f",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 1.3361396789550781,
+            "distance": 13.771339416503906,
+            "offset_frames": 14,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.02022911400309381
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25
+        },
+        "baseline": {
+          "sample": "hdtf_DebFischer2_021",
+          "method": "baseline",
+          "protection": "joint",
+          "frameSha256": "e85b02c07a94acaeea5a3bec097ee92511fb5274ce2a4d925dc390a1895551cf",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "93e433d631c9948908c47a87ed201dcf001cab890480276d82f360f791b3d12a",
+          "audioSha256": "283a62b31bb5fdc2cfe1ac17bb40aa90753fb7a5f4300ca482d7678ea7203123",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 1.3505983352661133,
+            "distance": 11.879617691040039,
+            "offset_frames": 15,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.020985726876016506
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25,
+          "leftFrameSha256": "45d1dc360c4032d6dc7bcb5f872cfacd89772a3bc51c54ecbbf2d8d2c310530f",
+          "clipSha256": "5d908b0b96d77dd3cf4448a86d0209a3ee0e15f68862960ecfbd08b733c59a8d",
+          "posterSha256": "305bdd8bbe94c1ce8ca64eb4435b4940775eaa9fed742cb434351853027c3312"
+        },
+        "single": {
+          "sample": "hdtf_DebFischer2_021",
+          "method": "single",
+          "protection": "joint",
+          "frameSha256": "c3ad12a786fecff1a5a0552fab8436223e2f3fa2ce98c4f9f7690d143753ae62",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "93e433d631c9948908c47a87ed201dcf001cab890480276d82f360f791b3d12a",
+          "audioSha256": "487e3bf25e18b95f0b3391808c3cd4e0f0977955b39e05136bf75d83c53a79cc",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 1.3605546951293945,
+            "distance": 11.581303596496582,
+            "offset_frames": 15,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.022247049570163047
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25,
+          "leftFrameSha256": "e85b02c07a94acaeea5a3bec097ee92511fb5274ce2a4d925dc390a1895551cf",
+          "clipSha256": "47a5b70647642a64566830cbc9c4dacd11879be467faaf6ad398597d35043ed6",
+          "posterSha256": "f1a94ad1d639f71bda11d64ac3ea83f6b08b23426da4a6db34af3c879e9d08e9"
+        },
+        "dual": {
+          "sample": "hdtf_DebFischer2_021",
+          "method": "dual",
+          "protection": "joint",
+          "frameSha256": "f9957d4029929d3c4db9a51889f3d302478ae05073a66bc9cc9db43e3104c18b",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "93e433d631c9948908c47a87ed201dcf001cab890480276d82f360f791b3d12a",
+          "audioSha256": "02c138fa410fba4ea7f4695b35d6dce0193725ea7b505ed5c9d16d1d214f8416",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 1.2442331314086914,
+            "distance": 12.213943481445312,
+            "offset_frames": 14,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.02105321452247337
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25,
+          "leftFrameSha256": "e85b02c07a94acaeea5a3bec097ee92511fb5274ce2a4d925dc390a1895551cf",
+          "clipSha256": "d4e4ef56d40d4fb6d12e60adbdf5c4a6cfe02597a0638f86f1cc4bddecc7b8b7",
+          "posterSha256": "b22dcf150f72052ea81cf818e4d85fd2c3ba1744ee59086e612a1abe07b52ef0"
+        },
+        "lowband": {
+          "sample": "hdtf_DebFischer2_021",
+          "method": "lowband",
+          "protection": "joint",
+          "frameSha256": "521f508c2532e52febbdedf7b4ed8fed8af83eb742a1faa7abc9aaf9aed34bd6",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "93e433d631c9948908c47a87ed201dcf001cab890480276d82f360f791b3d12a",
+          "audioSha256": "457b4e1105f5d1af1a2c11abec1c12a16cbcedf00af9d015aac06611290f58a9",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 1.17144775390625,
+            "distance": 11.41772174835205,
+            "offset_frames": 15,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.03607768749833336
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25,
+          "leftFrameSha256": "e85b02c07a94acaeea5a3bec097ee92511fb5274ce2a4d925dc390a1895551cf",
+          "clipSha256": "161d35493792268a09bf98fe77ef017bcee53daaf5fc17fe1862fa1f35d6b05c",
+          "posterSha256": "e94f64d11a1d744f01408e8e46520be80f60c5b7bb1701ecd790cbfeebf0f214"
+        }
+      },
+      "comparison": {
+        "baseline": {
+          "clipSha256": "673b7e2dca769b4a68da37574e4ba54de59de8294da46cb73ceb293b84021f8b",
+          "posterSha256": "5b1c8a87bac8402540dd5a9cea540b58b50f146a0c99c36376cf0e23a04c9bac",
+          "leftFrameSha256": "50349717674ba2cd3779bce8cab4fb7b0d82887a1a5545f0fd4a8d23b076b46d",
+          "rightFrameSha256": "e85b02c07a94acaeea5a3bec097ee92511fb5274ce2a4d925dc390a1895551cf",
+          "audioSha256": "283a62b31bb5fdc2cfe1ac17bb40aa90753fb7a5f4300ca482d7678ea7203123"
+        },
+        "single": {
+          "clipSha256": "d1a61080ce5cbdc45e5658e598077b6597459ffa865c5a005768ffa1dbf96569",
+          "posterSha256": "8e42c0b13a66e66bf16c0130faa8cbae8dcf7ccb2b5863b4fc2dd40bbc092eb2",
+          "leftFrameSha256": "8c1c10a42b9751a7a1ca5814bd06832aebbdcbf140d54a995c79e68f3f7dae0e",
+          "rightFrameSha256": "c3ad12a786fecff1a5a0552fab8436223e2f3fa2ce98c4f9f7690d143753ae62",
+          "audioSha256": "487e3bf25e18b95f0b3391808c3cd4e0f0977955b39e05136bf75d83c53a79cc"
+        },
+        "dual": {
+          "clipSha256": "68c79c5e1746cd2fb5fbc316fe330765c8a40700db239cff78f9ca88e8aa89a2",
+          "posterSha256": "14d188ff3d05b3770685b47aa2f63e4adbd3dc8bf4997e2a70b75f7b4a352190",
+          "leftFrameSha256": "59513a068317d7773fce7803aa21794c7e5d5c507a3c8ddc3f933958b80cad12",
+          "rightFrameSha256": "f9957d4029929d3c4db9a51889f3d302478ae05073a66bc9cc9db43e3104c18b",
+          "audioSha256": "02c138fa410fba4ea7f4695b35d6dce0193725ea7b505ed5c9d16d1d214f8416"
+        },
+        "lowband": {
+          "clipSha256": "fd1bdf762c66c43a2a666fd65bf322ed1c43d2e2ce6ae11dfcbeade82d9a0814",
+          "posterSha256": "2b5728c30fd642f2faa6df78a665081a1317bff70959c01c5b294e5a6f691c98",
+          "leftFrameSha256": "e35c5a12aef9f54bb45f288a0561c282853218cc585d0e61cb0a7c6ca668b12c",
+          "rightFrameSha256": "521f508c2532e52febbdedf7b4ed8fed8af83eb742a1faa7abc9aaf9aed34bd6",
+          "audioSha256": "457b4e1105f5d1af1a2c11abec1c12a16cbcedf00af9d015aac06611290f58a9"
+        }
+      }
+    },
+    "celeb": {
+      "audio": {
+        "direct": {
+          "sample": "celeb_062954",
+          "method": "direct",
+          "protection": "audio",
+          "frameSha256": "02d9e10752f7a9d1a216df655f4c17721d855f44246e51de9ca88b771fad62ef",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "68368c8c51f7566a728bd92695e6af596fbe53cfbb061b73685a054fad22e22a",
+          "audioSha256": "ce67ebc350a0bddf0b99a957158853c03d7a0935075f0205d9309e98ee6a272a",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 1.6593942642211914,
+            "distance": 10.524210929870605,
+            "offset_frames": 8,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.08230438878231858
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25
+        },
+        "baseline": {
+          "sample": "celeb_062954",
+          "method": "baseline",
+          "protection": "audio",
+          "frameSha256": "01250eda7c66fe7ba4240954b69ede524041b6a9f6c399fc6192fea9c8b9d030",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "68368c8c51f7566a728bd92695e6af596fbe53cfbb061b73685a054fad22e22a",
+          "audioSha256": "d524ca373cae204496a489ee7be318adc3982ef321c963d33cb3ea6c1f575b52",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 3.4228029251098633,
+            "distance": 10.453292846679688,
+            "offset_frames": -2,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.14167903169533078
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25
+        },
+        "single": {
+          "sample": "celeb_062954",
+          "method": "single",
+          "protection": "audio",
+          "frameSha256": "357dbec523b597b2fc9d21743a811ab11115c17a30f9375001aa27a0f6174c44",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "68368c8c51f7566a728bd92695e6af596fbe53cfbb061b73685a054fad22e22a",
+          "audioSha256": "d18687c8956f42d864ee7f80c5acdbf229d14ba5c4a9a343d2f4317c01603361",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 2.665792465209961,
+            "distance": 9.514788627624512,
+            "offset_frames": -3,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.13867105042321548
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25
+        },
+        "dual": {
+          "sample": "celeb_062954",
+          "method": "dual",
+          "protection": "audio",
+          "frameSha256": "054c7098a2a70a8fe01525f309efa1bc4be68a97bc769377c01403f5fecd9459",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "68368c8c51f7566a728bd92695e6af596fbe53cfbb061b73685a054fad22e22a",
+          "audioSha256": "646728979129d259f564d26a9e31fa500985360ec0db1d7c8b73b25cb4d05979",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 2.649773597717285,
+            "distance": 9.610578536987305,
+            "offset_frames": -3,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.10450894560877867
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25
+        },
+        "lowband": {
+          "sample": "celeb_062954",
+          "method": "lowband",
+          "protection": "audio",
+          "frameSha256": "388792690b60bd3eb0569f31491d45b0c58fb2d3bc9d23cdbec0c77cdc0597eb",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "68368c8c51f7566a728bd92695e6af596fbe53cfbb061b73685a054fad22e22a",
+          "audioSha256": "ff2d983c8f31fdfd78539a62a1cb13b270cf948318fd6ddf9848214bb5293a3c",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 2.707869529724121,
+            "distance": 10.356125831604004,
+            "offset_frames": -3,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.09765993241141968
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25
+        }
+      },
+      "joint": {
+        "direct": {
+          "sample": "celeb_062954",
+          "method": "direct",
+          "protection": "joint",
+          "frameSha256": "fffee210b13f17ca8b22a30c3a25585ae4e8b18c468bff86b933b51e449d6415",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "ffe10d2bb4158f897391253c974bd0ce291ff6a4d44865242abfcb9abcce20bc",
+          "audioSha256": "ce67ebc350a0bddf0b99a957158853c03d7a0935075f0205d9309e98ee6a272a",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 1.0937814712524414,
+            "distance": 14.703832626342773,
+            "offset_frames": 14,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.05943553048591526
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25
+        },
+        "baseline": {
+          "sample": "celeb_062954",
+          "method": "baseline",
+          "protection": "joint",
+          "frameSha256": "dfaaea2080df601b9d80bb305044adc4adac8c1546067c8f483dbb5de81c42eb",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "ffe10d2bb4158f897391253c974bd0ce291ff6a4d44865242abfcb9abcce20bc",
+          "audioSha256": "d524ca373cae204496a489ee7be318adc3982ef321c963d33cb3ea6c1f575b52",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 3.1156787872314453,
+            "distance": 11.077994346618652,
+            "offset_frames": -2,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.06244755034197283
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25,
+          "leftFrameSha256": "fffee210b13f17ca8b22a30c3a25585ae4e8b18c468bff86b933b51e449d6415",
+          "clipSha256": "726de6a55c37f627894d583c8dec32fd19d6c0b8eba85848975511514d767209",
+          "posterSha256": "806ff52852023d563232ce6119d37f6cb15584070e94393932ec4f8bdc9fb990"
+        },
+        "single": {
+          "sample": "celeb_062954",
+          "method": "single",
+          "protection": "joint",
+          "frameSha256": "3ca178504d16f63fd63c1bd9908e4c6af22355991bfc5f2de7cb61a1ee2f5231",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "ffe10d2bb4158f897391253c974bd0ce291ff6a4d44865242abfcb9abcce20bc",
+          "audioSha256": "d18687c8956f42d864ee7f80c5acdbf229d14ba5c4a9a343d2f4317c01603361",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 0.8625812530517578,
+            "distance": 12.82772159576416,
+            "offset_frames": -3,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.05303404215687644
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25,
+          "leftFrameSha256": "dfaaea2080df601b9d80bb305044adc4adac8c1546067c8f483dbb5de81c42eb",
+          "clipSha256": "ed62aaf83daa3294c939666fea0958b8a31b96356caea1fe09953364892aef1a",
+          "posterSha256": "fe3a1d9e9f1f875e9597259212d14df2ff633e5fa305c6d4c96739e5c14c67ca"
+        },
+        "dual": {
+          "sample": "celeb_062954",
+          "method": "dual",
+          "protection": "joint",
+          "frameSha256": "be28ebfe663bb0311bb63d7c935dbd86466d7aa62665b672785f8a8d4590b991",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "ffe10d2bb4158f897391253c974bd0ce291ff6a4d44865242abfcb9abcce20bc",
+          "audioSha256": "646728979129d259f564d26a9e31fa500985360ec0db1d7c8b73b25cb4d05979",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 1.0099430084228516,
+            "distance": 12.73543930053711,
+            "offset_frames": 13,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.043832139818516226
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25,
+          "leftFrameSha256": "dfaaea2080df601b9d80bb305044adc4adac8c1546067c8f483dbb5de81c42eb",
+          "clipSha256": "6aac3896761d9d476aecfbe5eea36d1694aa0ef38a7d0ed486dfbe264895e3e1",
+          "posterSha256": "c92604d98ee0531ca8e0dd6afc3b130f438815ae5404cc22234f164608026340"
+        },
+        "lowband": {
+          "sample": "celeb_062954",
+          "method": "lowband",
+          "protection": "joint",
+          "frameSha256": "b12aca9cd45f9c128c2e618bbc212524284aa6f98315a79a9d9c38c57c1224b4",
+          "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+          "imageSha256": "ffe10d2bb4158f897391253c974bd0ce291ff6a4d44865242abfcb9abcce20bc",
+          "audioSha256": "ff2d983c8f31fdfd78539a62a1cb13b270cf948318fd6ddf9848214bb5293a3c",
+          "sync": {
+            "face_detection_coverage": 1.0,
+            "sync_crop_scale": 0.4,
+            "confidence": 2.22232723236084,
+            "distance": 12.37098503112793,
+            "offset_frames": -11,
+            "windows": 75
+          },
+          "mouth": {
+            "visible_frames": 80,
+            "aperture_span": 0.12101606422151605
+          },
+          "recoveredLandmarkFrames": 0,
+          "frames": 80,
+          "fps": 25,
+          "leftFrameSha256": "dfaaea2080df601b9d80bb305044adc4adac8c1546067c8f483dbb5de81c42eb",
+          "clipSha256": "b06c8a2d6f80fcdc82a5bfda7edaa8b9c60ea1adaf2d316f1f26e6bfa06dc95c",
+          "posterSha256": "f35f854c5cb7b5b5975a5b12b8df33a3b2c3ce0ab7bc9e7f77c05981c1d118c5"
+        }
+      },
+      "comparison": {
+        "baseline": {
+          "clipSha256": "1cc5c668c485f08da7f67c4a1722949b90fe201823c9706e5814b5b9850b28ec",
+          "posterSha256": "bf97c57970aba640bc8ab7f119b43beb9523e1612b8879cf50f38ecb06b60a3d",
+          "leftFrameSha256": "01250eda7c66fe7ba4240954b69ede524041b6a9f6c399fc6192fea9c8b9d030",
+          "rightFrameSha256": "dfaaea2080df601b9d80bb305044adc4adac8c1546067c8f483dbb5de81c42eb",
+          "audioSha256": "d524ca373cae204496a489ee7be318adc3982ef321c963d33cb3ea6c1f575b52"
+        },
+        "single": {
+          "clipSha256": "5fdb01ee96e685391048e7ff258e4bcc2427364f962ce8cb475af050bbfffaef",
+          "posterSha256": "7e5c17d999649ad53dc842c3f4d13c175bee4185854ebc04540a306d63cbcd5f",
+          "leftFrameSha256": "357dbec523b597b2fc9d21743a811ab11115c17a30f9375001aa27a0f6174c44",
+          "rightFrameSha256": "3ca178504d16f63fd63c1bd9908e4c6af22355991bfc5f2de7cb61a1ee2f5231",
+          "audioSha256": "d18687c8956f42d864ee7f80c5acdbf229d14ba5c4a9a343d2f4317c01603361"
+        },
+        "dual": {
+          "clipSha256": "3d0b06be191be341346093ff4082720b58dabf2df69d66515e1e91ca85c3f815",
+          "posterSha256": "444748587870b6d0ee620c9652373bbe992d1ffdd970e095badb6b149497da8f",
+          "leftFrameSha256": "054c7098a2a70a8fe01525f309efa1bc4be68a97bc769377c01403f5fecd9459",
+          "rightFrameSha256": "be28ebfe663bb0311bb63d7c935dbd86466d7aa62665b672785f8a8d4590b991",
+          "audioSha256": "646728979129d259f564d26a9e31fa500985360ec0db1d7c8b73b25cb4d05979"
+        },
+        "lowband": {
+          "clipSha256": "dfba409472da1d3de7c15e7073c40862a8437b96e68a6731c9f4f242a7802b93",
+          "posterSha256": "f0c57c467ebc527c54a2f0b249f3d2ae40f23da3897c3ab1ff8afc1afb20fc17",
+          "leftFrameSha256": "388792690b60bd3eb0569f31491d45b0c58fb2d3bc9d23cdbec0c77cdc0597eb",
+          "rightFrameSha256": "b12aca9cd45f9c128c2e618bbc212524284aa6f98315a79a9d9c38c57c1224b4",
+          "audioSha256": "ff2d983c8f31fdfd78539a62a1cb13b270cf948318fd6ddf9848214bb5293a3c"
+        }
+      }
+    }
+  }
+}

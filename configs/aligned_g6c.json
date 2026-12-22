@@ -1,0 +1,38 @@
+{
+  "name": "aligned_g6c_twostage_div12",
+  "description": "Public-Hallo branch-aligned two-stage proactive portrait protection (SyncBreaker-Aligned) paired with frozen formal CAF audio.",
+  "protocol": {
+    "victim": "unmodified upstream fudan-generative-vision/hallo scripts/inference.py",
+    "proactive_portrait_only": true,
+    "clean_video_leakage": false,
+    "image_linf_budget": "16/255",
+    "audio_peak_db_budget": -30.0,
+    "steps": 100
+  },
+  "image_optimizer": {
+    "algorithm": "mis_aligned_twostage",
+    "steps": 100,
+    "eps": 0.06274509803921569,
+    "stage1_end": 45,
+    "w_div": 0.85,
+    "div_tau": 1.15,
+    "cfg_w": 3.5,
+    "w_vae1": 0.45,
+    "vae_tau": 1.5,
+    "w_vae2": 0.3,
+    "vae_floor": 1.35,
+    "psnr_min": 30.2,
+    "ssim_min": 0.725,
+    "polyak_inner_steps": 10,
+    "momentum": 0.6,
+    "power_p": 0.5,
+    "lr_max": 0.0058823529411764705,
+    "lr_min_ratio": 0.15,
+    "ddim_slots": 2,
+    "ddim_steps": 40,
+    "mis_intervals": [[0, 100], [100, 200], [200, 300], [300, 400]]
+  },
+  "audio_optimizer": {
+    "source": "frozen formal CAF (final_midpoint_full_audio.json)"
+  }
+}

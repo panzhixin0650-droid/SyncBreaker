@@ -1,0 +1,37 @@
+# Core runtime, white-box optimization, rendering, and standard metrics
+torch>=2.2.0
+torchaudio>=2.2.0
+torchvision>=0.17.0
+diffusers==0.27.2
+huggingface_hub>=0.23.2,<0.26
+transformers==4.46.3
+accelerate>=0.29.0
+omegaconf>=2.3.0
+einops>=0.7.0
+opencv-python>=4.9.0
+Pillow>=10.2.0
+numpy>=1.26.0
+scipy>=1.12.0
+scikit-image>=0.22.0
+soundfile>=0.12.1
+librosa>=0.10.1
+python_speech_features>=0.6
+pesq>=0.0.4
+pytorch-fid>=0.3.0
+mediapipe>=0.10.9
+insightface>=0.7.3
+onnxruntime-gpu>=1.17.0
+onnx>=1.15.0
+onnx2torch>=1.5.15
+soxr>=0.3.7
+audio-separator>=0.17.0
+face-alignment>=1.4.1
+dlib>=19.24.2
+PyYAML>=6.0.1
+
+# Preprocessing purification defenses (Spectral Gating / DiffPure / WavePurifier)
+noisereduce>=3.0.2
+torchsde>=0.2.6
+wavio>=0.0.8
+# Note: Official WavePurifier evaluation (syncbreaker/wavepurifier.py) optionally uses
+# an isolated venv with numpy<2.0 and scipy==1.11.4 if running legacy SDE checkpoints.

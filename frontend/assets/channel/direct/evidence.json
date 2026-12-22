@@ -1,0 +1,139 @@
+{
+  "protocol": "Matched protected portrait, original CAF vs pre-transmission dual-path WAV. No resampling. Same Hallo settings and seed; one render per sample and method. Unweighted mean across the three display samples.",
+  "samples": {
+    "paper": {
+      "sample": "paper_figure5",
+      "fps": 25,
+      "frames": 80,
+      "imageSha256": "ad865a35ca1e001a90ba393c7bcd5915e53a3f99af6527918bc3a1e1b5d11624",
+      "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+      "resamplingPasses": 0,
+      "originalCAF": {
+        "audioSha256": "bf6ca8efa27a1fd39259d29188848e8d79162c665575a9a13f2f91f9c0fc4864",
+        "frameSha256": "870e6f9b43350f20b6f94b79e2276b9d3f86b21ae86ed834d60096eb7f2db6fa",
+        "sync": {
+          "face_detection_coverage": 1.0,
+          "sync_crop_scale": 0.4,
+          "confidence": 0.8106527328491211,
+          "distance": 12.465272903442383,
+          "offset_frames": 15,
+          "windows": 75
+        },
+        "mouth": {
+          "visible_frames": 80,
+          "aperture_span": 0.031624779052055824
+        }
+      },
+      "dualPath": {
+        "audioSha256": "be775e80208b735cd1dda899a0fb9d7c430e33bba87956b8887529b7d7af5471",
+        "frameSha256": "942889fe264c9e4ae4063a5938ba4793af2bbaa265a9528af8078e33124df01a",
+        "sync": {
+          "face_detection_coverage": 1.0,
+          "sync_crop_scale": 0.4,
+          "confidence": 1.1579666137695312,
+          "distance": 11.812686920166016,
+          "offset_frames": 15,
+          "windows": 75
+        },
+        "mouth": {
+          "visible_frames": 80,
+          "aperture_span": 0.032324334467292104
+        },
+        "recoveredLandmarkFrames": 0
+      }
+    },
+    "hdtf": {
+      "sample": "hdtf_DebFischer2_021",
+      "fps": 25,
+      "frames": 80,
+      "imageSha256": "93e433d631c9948908c47a87ed201dcf001cab890480276d82f360f791b3d12a",
+      "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+      "resamplingPasses": 0,
+      "originalCAF": {
+        "audioSha256": "5e3280b62bc39e3da7e32b6ef1ae811fe2a0598946955abb2d57b00e581d485f",
+        "frameSha256": "45d1dc360c4032d6dc7bcb5f872cfacd89772a3bc51c54ecbbf2d8d2c310530f",
+        "sync": {
+          "face_detection_coverage": 1.0,
+          "sync_crop_scale": 0.4,
+          "confidence": 1.3361396789550781,
+          "distance": 13.771339416503906,
+          "offset_frames": 14,
+          "windows": 75
+        },
+        "mouth": {
+          "visible_frames": 80,
+          "aperture_span": 0.02022911400309381
+        }
+      },
+      "dualPath": {
+        "audioSha256": "8fbc95fea1430e122fe2d118fd1e874a99186d0bdcedccd54f625af8df5ba1ad",
+        "frameSha256": "a176198619ff44c22d9b426dc6d09fed10d21273bab988127d1d0acae9d3a090",
+        "sync": {
+          "face_detection_coverage": 1.0,
+          "sync_crop_scale": 0.4,
+          "confidence": 1.2998695373535156,
+          "distance": 13.4863920211792,
+          "offset_frames": 14,
+          "windows": 75
+        },
+        "mouth": {
+          "visible_frames": 80,
+          "aperture_span": 0.018174984766653954
+        },
+        "recoveredLandmarkFrames": 0
+      }
+    },
+    "celeb": {
+      "sample": "celeb_062954",
+      "fps": 25,
+      "frames": 80,
+      "imageSha256": "ffe10d2bb4158f897391253c974bd0ce291ff6a4d44865242abfcb9abcce20bc",
+      "settingsSha256": "93f78d513c63540e1a2cd44b630ab99f41718cc78d6f5876be91a3689a8fc7ed",
+      "resamplingPasses": 0,
+      "originalCAF": {
+        "audioSha256": "ce67ebc350a0bddf0b99a957158853c03d7a0935075f0205d9309e98ee6a272a",
+        "frameSha256": "fffee210b13f17ca8b22a30c3a25585ae4e8b18c468bff86b933b51e449d6415",
+        "sync": {
+          "face_detection_coverage": 1.0,
+          "sync_crop_scale": 0.4,
+          "confidence": 1.0937814712524414,
+          "distance": 14.703832626342773,
+          "offset_frames": 14,
+          "windows": 75
+        },
+        "mouth": {
+          "visible_frames": 80,
+          "aperture_span": 0.05943553048591526
+        }
+      },
+      "dualPath": {
+        "audioSha256": "f997e4eda9c185250ef40c0a9cf93a82d851cc5952b9a50b2a44668db0196683",
+        "frameSha256": "568742308263611e43d15a766d3c9d3257df8bf4d02613b67996769bc6774333",
+        "sync": {
+          "face_detection_coverage": 1.0,
+          "sync_crop_scale": 0.4,
+          "confidence": 1.0490036010742188,
+          "distance": 13.770820617675781,
+          "offset_frames": 12,
+          "windows": 75
+        },
+        "mouth": {
+          "visible_frames": 80,
+          "aperture_span": 0.04186535598224826
+        },
+        "recoveredLandmarkFrames": 0
+      }
+    }
+  },
+  "average": {
+    "n": 3,
+    "originalCAF": {
+      "sync": 1.0801912943522136,
+      "span": 0.0370964745136883
+    },
+    "dualPath": {
+      "sync": 1.1689465840657551,
+      "span": 0.030788225072064773
+    }
+  }
+}
