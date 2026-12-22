@@ -920,7 +920,7 @@
           </div>
         </article>
       </div>
-      <p class="team-thanks">特别感谢毛先领老师与孙瑞卿助教在课程学习与项目攻坚过程中的悉心指导，同时致谢 SyncBreaker 论文作者与 Hallo 开源社区。</p>`;
+      <p class="team-thanks">特别感谢毛先领老师与孙瑞卿、崔琛浩助教在课程学习与项目攻坚过程中的悉心指导，同时致谢 SyncBreaker 论文作者与 Hallo 开源社区。</p>`;
   }
 
   /* ---------- viewport auto-fit ---------- */
