@@ -260,8 +260,8 @@ SyncBreaker 在肖像与语音公开发布前分别注入不可感知的微小�
 
 ### 第 1 步：选择云端实例并执行一键脚本（华为云 / AutoDL 通用）
 
-- **华为云 ModelArts**：华北-北京四 → Notebook → `GPU: 1*Vnt1(32GB) | CPU: 8核 64GB` → PyTorch 2.x / Python 3.10 镜像 → 挂载 ≥ 50 GB 持久化云硬盘并开启 SSH。
-- **AutoDL**：任选 `≥ 24 GB` 显存显卡（推荐 RTX 4090 24GB / A100 / H800）→ PyTorch 2.x + Python 3.10 镜像（内置学术加速与 6006 自定义服务端口）。
+- **华为云 ModelArts**（已实机零干预全流程跑通）：华北-北京四 → Notebook → `GPU: 1*Vnt1(32GB) | CPU: 8核 64GB` → 公共镜像 `pytorch_2.1.0-cuda_12.1-py_3.10.6-ubuntu_22.04`（或任意 PyTorch ≥ 2.1 / Python 3.10 镜像）→ 挂载 ≥ 50 GB 持久化云硬盘并开启 SSH。
+- **AutoDL**：任选 `≥ 24 GB` 显存显卡（推荐 RTX 4090 24GB / A100 / H800）→ PyTorch ≥ 2.1 + Python 3.10 镜像（内置学术加速与 6006 自定义服务端口）。
 
 ```bash
 git clone https://github.com/panzhixin0650-droid/SyncBreaker.git
@@ -270,7 +270,7 @@ cd SyncBreaker
 bash scripts/setup_cloud.sh
 ```
 
-> **为什么这套脚本不容易踩坑？**[`scripts/setup_cloud.sh`](scripts/setup_cloud.sh) 自动做了 5 项防翻车保护：① **保留宿主 CUDA PyTorch**（不覆盖云镜像原生 CUDA 驱动）；② **纯 wheel 零编译依赖**（易卡死的 `dlib` 已剥离至可选 `requirements-optional.txt`，在线服务/渲染/SyncNet 均无需 `dlib`）；③ **国内镜像自动拉全权重**（经 `hf-mirror.com` 拉取 Hallo，同时预下载 SyncNet v2 与 `s3fd-619a316812.pth` 防评分阶段断网，亦支持 `WEIGHTS_ARCHIVE=/path/to/weights.tar.gz bash scripts/setup_cloud.sh` 直接离线解压网盘整包）；④ **自动建立 `vendor/hallo/pretrained_models` 软链并逐项校验权重非空**；⑤ **严格 GPU + 模块导入自检**，看到 `READY` 即保证可运行。
+> **为什么这套脚本实机零翻车？**[`scripts/setup_cloud.sh`](scripts/setup_cloud.sh) 已在全新空白华为云 ModelArts V100 实例上完整实测，内置 5 项防踩坑保护：① **硬锁定宿主 CUDA PyTorch**（自动生成 `-c` 约束文件锁定容器原装 `torch/torchvision/torchaudio`，彻底防止第三方包反向覆盖 V100 CUDA 核，并清理覆盖 `onnxruntime-gpu` 的 CPU 版 `onnxruntime`）；② **锁定全套兼容 wheel 依赖**（`mediapipe<0.10.30` 保留 `mp.solutions`、`audio-separator==0.17.2`、`protobuf<5`、`opencv<4.12`，剥离易编译失败的 `dlib` 至可选 `requirements-optional.txt`）；③ **国内镜像 + SHA-256 校验自动拉全权重**（经 `hf-mirror.com` 高速拉取 Hallo、SyncNet v2 与 `s3fd-619a316812.pth` 并校验哈希，亦支持 `WEIGHTS_ARCHIVE=/path/to/weights.tar.gz bash scripts/setup_cloud.sh` 离线解压）；④ **自动建立 `pretrained_models` 与 `vendor/hallo/pretrained_models` 双软链并校验关键权重**；⑤ **严格 GPU 矩阵核 + 全模块导入自检**，打印 `READY` 即保证可端到端运行。
 
 ### 第 2 步：启动在线保护服务（按云平台任选其一）
 
@@ -338,14 +338,18 @@ HF_ENDPOINT=https://hf-mirror.com python3 -c '
 from huggingface_hub import snapshot_download
 snapshot_download("fudan-generative-ai/hallo", local_dir="assets/pretrained_models")
 '
+ln -sfn "$(pwd)/assets/pretrained_models" pretrained_models
 ln -sfn "$(pwd)/assets/pretrained_models" vendor/hallo/pretrained_models
 
-# ③ 拉取 SyncNet v2 与 S3FD 人脸检测缓存权重（原子落盘防半截文件）
+# ③ 拉取 SyncNet v2 与 S3FD 人脸检测缓存权重（国内通过 hf-mirror.com 高速拉取，并校验 SHA-256 后落盘）
 mkdir -p assets/metrics .cache/torch/hub/checkpoints
-(cd vendor/syncnet_python && bash download_model.sh)
-cp -f vendor/syncnet_python/data/syncnet_v2.model assets/metrics/syncnet_v2.model
-curl -fL "https://www.adrianbulat.com/downloads/python-fan/s3fd-619a316812.pth" \
+curl -fL "https://hf-mirror.com/lithiumice/syncnet/resolve/main/syncnet_v2.model" \
+  -o assets/metrics/syncnet_v2.model.tmp \
+  && echo "961e8696f888fce4f3f3a6c3d5b3267cf5b343100b238e79b2659bff2c605442  assets/metrics/syncnet_v2.model.tmp" | sha256sum -c - \
+  && mv -f assets/metrics/syncnet_v2.model.tmp assets/metrics/syncnet_v2.model
+curl -fL "https://hf-mirror.com/chunyu-li/face-alignment/resolve/main/s3fd-619a316812.pth" \
   -o .cache/torch/hub/checkpoints/s3fd-619a316812.pth.tmp \
+  && echo "619a31681264d3f7f7fc7a16a42cbbe8b23f31a256f75a366e5a1bcd59b33543  .cache/torch/hub/checkpoints/s3fd-619a316812.pth.tmp" | sha256sum -c - \
   && mv -f .cache/torch/hub/checkpoints/s3fd-619a316812.pth.tmp .cache/torch/hub/checkpoints/s3fd-619a316812.pth
 ```
 

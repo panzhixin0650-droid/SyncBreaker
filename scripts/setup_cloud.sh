@@ -26,16 +26,35 @@ elif [ "$REQUIRE_GPU" = "1" ]; then
   exit 1
 fi
 
-echo "=== [2/6] Installing Python dependencies (preserving preinstalled CUDA PyTorch) ==="
+echo "=== [2/6] Installing Python dependencies (preserving preinstalled CUDA PyTorch >= 2.1) ==="
 PIP_ARGS=()
 [ -n "$PIP_INDEX" ] && PIP_ARGS+=(-i "$PIP_INDEX")
-if "$PYTHON_BIN" -c 'import torch, torchvision, torchaudio; assert torch.cuda.is_available()' >/dev/null 2>&1; then
-  echo "  Detected working CUDA PyTorch in container; keeping host torch/torchvision/torchaudio."
-  grep -Ev '^(#|\s*$|torch(vision|audio)?([<>=!~]|$))' requirements.txt > /tmp/syncbreaker_reqs_notorch.txt
-  "$PYTHON_BIN" -m pip install "${PIP_ARGS[@]}" -r /tmp/syncbreaker_reqs_notorch.txt
-  rm -f /tmp/syncbreaker_reqs_notorch.txt
+TMP_CONSTRAINTS="$(mktemp /tmp/syncbreaker_torch_constraints.XXXXXX.txt)"
+TMP_REQS="$(mktemp /tmp/syncbreaker_reqs_notorch.XXXXXX.txt)"
+trap 'rm -f "$TMP_CONSTRAINTS" "$TMP_REQS"' EXIT
+if "$PYTHON_BIN" -c 'import torch, torchvision, torchaudio; v=tuple(int(x) for x in torch.__version__.split("+")[0].split(".")[:2]); assert v >= (2, 1) and torch.cuda.is_available(); (torch.randn(8, 8, device="cuda") @ torch.randn(8, 8, device="cuda")).sum().item()' >/dev/null 2>&1; then
+  echo "  Detected working CUDA PyTorch >= 2.1 in container; locking host torch/torchvision/torchaudio."
+  "$PYTHON_BIN" - <<'PY' > "$TMP_CONSTRAINTS"
+import importlib.metadata as md
+for pkg in ("torch", "torchvision", "torchaudio", "triton"):
+    try:
+        print(f"{pkg}=={md.version(pkg)}")
+    except md.PackageNotFoundError:
+        pass
+PY
+  grep -Ev '^(#|\s*$|torch(vision|audio)?([<>=!~]|$))' requirements.txt > "$TMP_REQS"
+  "$PYTHON_BIN" -m pip install "${PIP_ARGS[@]}" -c "$TMP_CONSTRAINTS" -r "$TMP_REQS"
 else
   "$PYTHON_BIN" -m pip install "${PIP_ARGS[@]}" -r requirements.txt
+fi
+if "$PYTHON_BIN" -c 'import importlib.metadata as md; md.version("onnxruntime"); md.version("onnxruntime-gpu")' >/dev/null 2>&1; then
+  echo "  Removing CPU onnxruntime that shadowed onnxruntime-gpu..."
+  "$PYTHON_BIN" -m pip uninstall -y onnxruntime >/dev/null 2>&1 || true
+  "$PYTHON_BIN" -m pip install --force-reinstall --no-deps "${PIP_ARGS[@]}" onnxruntime-gpu==1.18.0
+fi
+if ! "$PYTHON_BIN" -c 'import _cffi_backend' >/dev/null 2>&1; then
+  echo "  Repairing container cffi C-extension (_cffi_backend)..."
+  "$PYTHON_BIN" -m pip install --force-reinstall --no-deps "${PIP_ARGS[@]}" cffi
 fi
 
 echo "=== [3/6] Cloning & patching upstream vendor libraries ==="
@@ -51,6 +70,38 @@ if [ ! -d vendor/syncnet_python/.git ]; then
   git clone https://github.com/joonson/syncnet_python.git vendor/syncnet_python
 fi
 
+SYNCNET_SHA="961e8696f888fce4f3f3a6c3d5b3267cf5b343100b238e79b2659bff2c605442"
+S3FD_SHA="619a31681264d3f7f7fc7a16a42cbbe8b23f31a256f75a366e5a1bcd59b33543"
+file_sha256() {
+  "$PYTHON_BIN" -c 'import hashlib,sys; h=hashlib.sha256(); f=open(sys.argv[1],"rb"); [h.update(c) for c in iter(lambda:f.read(1<<20),b"")]; print(h.hexdigest())' "$1"
+}
+download_verified() {
+  local dst="$1" expected_sha="$2"
+  shift 2
+  if [ "${FORCE_WEIGHTS:-0}" != "1" ] && [ -s "$dst" ]; then
+    if [ "$(file_sha256 "$dst")" = "$expected_sha" ]; then
+      return 0
+    fi
+    echo "  [WARN] Existing $(basename "$dst") failed SHA-256 check; re-downloading..."
+    rm -f "$dst"
+  fi
+  for url in "$@"; do
+    echo "  Fetching $(basename "$dst") from $url ..."
+    if curl -fL --retry 2 --connect-timeout 15 --max-time 600 "$url" -o "${dst}.tmp"; then
+      local got_sha
+      got_sha="$(file_sha256 "${dst}.tmp")"
+      if [ "$got_sha" = "$expected_sha" ]; then
+        mv -f "${dst}.tmp" "$dst"
+        return 0
+      fi
+      echo "  [WARN] SHA-256 mismatch ($got_sha != $expected_sha), trying next mirror..."
+    fi
+    rm -f "${dst}.tmp"
+  done
+  echo "[ERROR] Failed to download verified $(basename "$dst")"
+  return 1
+}
+
 echo "=== [4/6] Preparing pretrained & scoring weights (~11.3 GB) ==="
 mkdir -p assets/pretrained_models assets/metrics .cache/torch/hub/checkpoints
 if [ -n "$WEIGHTS_ARCHIVE" ]; then
@@ -61,51 +112,77 @@ if [ -n "$WEIGHTS_ARCHIVE" ]; then
     *) echo "[ERROR] Unsupported archive format: $WEIGHTS_ARCHIVE"; exit 1 ;;
   esac
 elif [ "$SKIP_WEIGHTS" != "1" ]; then
-  HF_ENDPOINT="$HF_MIRROR" "$PYTHON_BIN" -c '
+  if [ "${FORCE_WEIGHTS:-0}" = "1" ] \
+    || [ ! -s assets/pretrained_models/hallo/net.pth ] \
+    || [ ! -s assets/pretrained_models/audio_separator/Kim_Vocal_2.onnx ] \
+    || [ ! -s assets/pretrained_models/stable-diffusion-v1-5/unet/diffusion_pytorch_model.safetensors ] \
+    || [ ! -s assets/pretrained_models/sd-vae-ft-mse/diffusion_pytorch_model.safetensors ] \
+    || [ ! -s assets/pretrained_models/motion_module/mm_sd_v15_v2.ckpt ] \
+    || [ ! -s assets/pretrained_models/wav2vec/wav2vec2-base-960h/model.safetensors ] \
+    || [ ! -s assets/pretrained_models/face_analysis/models/face_landmarker_v2_with_blendshapes.task ]; then
+    HF_ENDPOINT="$HF_MIRROR" "$PYTHON_BIN" -c '
 from huggingface_hub import snapshot_download
 snapshot_download("fudan-generative-ai/hallo", local_dir="assets/pretrained_models")
 '
-  if [ ! -s assets/metrics/syncnet_v2.model ]; then
-    (cd vendor/syncnet_python && bash download_model.sh)
-    cp -f vendor/syncnet_python/data/syncnet_v2.model assets/metrics/syncnet_v2.model.tmp
-    mv -f assets/metrics/syncnet_v2.model.tmp assets/metrics/syncnet_v2.model
+  else
+    echo "  Hallo pretrained_models already present; skipping snapshot_download (set FORCE_WEIGHTS=1 to re-verify)."
   fi
-  S3FD_DST=".cache/torch/hub/checkpoints/s3fd-619a316812.pth"
-  if [ ! -s "$S3FD_DST" ]; then
-    echo "  Caching S3FD face detector for offline SyncNet scoring..."
-    curl -fL "https://www.adrianbulat.com/downloads/python-fan/s3fd-619a316812.pth" -o "${S3FD_DST}.tmp"
-    mv -f "${S3FD_DST}.tmp" "$S3FD_DST"
-  fi
+  download_verified "assets/metrics/syncnet_v2.model" "$SYNCNET_SHA" \
+    "${HF_MIRROR}/lithiumice/syncnet/resolve/main/syncnet_v2.model" \
+    "${HF_MIRROR}/saracen9/syncnet-v2/resolve/main/syncnet_v2.model" \
+    "https://www.robots.ox.ac.uk/~vgg/software/lipsync/data/syncnet_v2.model"
+  download_verified ".cache/torch/hub/checkpoints/s3fd-619a316812.pth" "$S3FD_SHA" \
+    "${HF_MIRROR}/chunyu-li/face-alignment/resolve/main/s3fd-619a316812.pth" \
+    "${HF_MIRROR}/n0x1103/s3fd/resolve/main/s3fd-619a316812.pth" \
+    "https://www.adrianbulat.com/downloads/python-fan/s3fd-619a316812.pth"
 else
   echo "  SKIP_WEIGHTS=1 set; expecting weights already placed under assets/ and .cache/."
 fi
 
 echo "=== [5/6] Linking Hallo pretrained_models & verifying key checkpoints ==="
+for LINK_PATH in "$ROOT/pretrained_models" "$ROOT/vendor/hallo/pretrained_models"; do
+  if [ -d "$LINK_PATH" ] && [ ! -L "$LINK_PATH" ]; then
+    echo "[ERROR] $LINK_PATH already exists as a real directory; remove or move it before symlinking."
+    exit 1
+  fi
+  ln -sfn "$ROOT/assets/pretrained_models" "$LINK_PATH"
+done
 HALLO_LINK="$ROOT/vendor/hallo/pretrained_models"
-if [ -d "$HALLO_LINK" ] && [ ! -L "$HALLO_LINK" ]; then
-  echo "[ERROR] $HALLO_LINK already exists as a real directory; remove or move it before symlinking."
-  exit 1
-fi
-ln -sfn "$ROOT/assets/pretrained_models" "$HALLO_LINK"
 for req_file in \
   "$HALLO_LINK/hallo/net.pth" \
   "$HALLO_LINK/audio_separator/Kim_Vocal_2.onnx" \
+  "$HALLO_LINK/stable-diffusion-v1-5/unet/diffusion_pytorch_model.safetensors" \
+  "$HALLO_LINK/sd-vae-ft-mse/diffusion_pytorch_model.safetensors" \
+  "$HALLO_LINK/motion_module/mm_sd_v15_v2.ckpt" \
+  "$HALLO_LINK/wav2vec/wav2vec2-base-960h/model.safetensors" \
+  "$ROOT/pretrained_models/face_analysis/models/face_landmarker_v2_with_blendshapes.task" \
   "$ROOT/assets/metrics/syncnet_v2.model" \
   "$ROOT/.cache/torch/hub/checkpoints/s3fd-619a316812.pth"; do
   [ -s "$req_file" ] || { echo "[ERROR] Required weight missing or empty: $req_file"; exit 1; }
 done
+[ "$(file_sha256 "$ROOT/assets/metrics/syncnet_v2.model")" = "$SYNCNET_SHA" ] \
+  || { echo "[ERROR] Corrupted assets/metrics/syncnet_v2.model (SHA-256 mismatch)"; exit 1; }
+[ "$(file_sha256 "$ROOT/.cache/torch/hub/checkpoints/s3fd-619a316812.pth")" = "$S3FD_SHA" ] \
+  || { echo "[ERROR] Corrupted .cache/torch/hub/checkpoints/s3fd-619a316812.pth (SHA-256 mismatch)"; exit 1; }
 
 echo "=== [6/6] Running strict GPU, import & activation-checkpointing self-check ==="
 REQUIRE_GPU="$REQUIRE_GPU" PYTHONPATH="$ROOT:$ROOT/vendor/hallo:$ROOT/vendor/syncnet_python" "$PYTHON_BIN" - <<'PY'
-import os, torch, diffusers, transformers, soundfile, pesq, av, decord, moviepy.editor
+import os, torch, torchvision, torchaudio, diffusers, transformers, soundfile, pesq, av, decord, moviepy.editor
+import mediapipe as mp, insightface, onnxruntime, onnx2torch
+from audio_separator.separator import Separator
 import hallo, SyncNetModel, syncbreaker
 from syncbreaker import huawei_memory
+if not (hasattr(mp, "solutions") and hasattr(mp.solutions, "face_mesh")):
+    raise RuntimeError(f"mediapipe {getattr(mp, '__version__', '?')} is missing mp.solutions.face_mesh (require mediapipe<0.10.30)")
 if os.environ.get("REQUIRE_GPU", "1") == "1" and not torch.cuda.is_available():
     raise RuntimeError("torch.cuda.is_available() is False on GPU deployment")
 if torch.cuda.is_available():
     props = torch.cuda.get_device_properties(0)
     gb = props.total_memory / (1024**3)
-    print(f"READY: torch={torch.__version__} | GPU={props.name} ({gb:.1f} GiB) | auto_v100_ckpt={gb <= 36.0}")
+    # Execute a real CUDA kernel to verify GPU architecture support (e.g. V100 sm_70)
+    val = (torch.randn(16, 16, device="cuda") @ torch.randn(16, 16, device="cuda")).sum().item()
+    assert val == val
+    print(f"READY: torch={torch.__version__} | torchaudio={torchaudio.__version__} | GPU={props.name} ({gb:.1f} GiB) | ort={onnxruntime.get_available_providers()} | auto_v100_ckpt={gb <= 36.0}")
 else:
     print(f"READY (CPU-only override): torch={torch.__version__}")
 PY
