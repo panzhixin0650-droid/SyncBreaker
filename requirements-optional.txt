@@ -1,0 +1,12 @@
+# Optional offline evaluation & preprocessing purification dependencies
+# (NOT required for core MIS+CAF protection, Hallo rendering, SyncNet/PESQ/V-SSIM scoring, or Web service)
+
+# Offline 68-point M-LMD landmark metric (requires system cmake & C++ compiler if no wheel matches)
+dlib>=19.24.2
+
+# Audio/image purification benchmark extras (Spectral Gating / DiffPure / WavePurifier)
+noisereduce>=3.0.2
+torchsde>=0.2.6
+wavio>=0.0.8
+# Note: Official upstream WavePurifier (syncbreaker/wavepurifier.py) uses an isolated venv
+# with noisereduce==2.0.1, wavio==0.0.4, numpy<2.0, scipy==1.11.4, and upstream WavePurifier weights.

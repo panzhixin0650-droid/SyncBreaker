@@ -19,9 +19,10 @@ import sys
 BASE = Path(__file__).resolve().parent
 STORE = Path(os.environ.get("SYNCBREAKER_UPLOAD_STORE", str(BASE.parent / "runtime_jobs_cache")))
 REMOTE_HOST = os.environ.get("SYNCBREAKER_BACKEND_SSH", "").strip()
+REMOTE_PYTHON = os.environ.get("SYNCBREAKER_BACKEND_PYTHON", "python3").strip() or "python3"
 REMOTE_DISPATCH = os.environ.get("SYNCBREAKER_BACKEND_DISPATCH", "service/dispatch.py").strip()
 DISPATCH_CMD = (
-    ["/usr/bin/ssh", "-T", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", REMOTE_HOST, "python3", REMOTE_DISPATCH]
+    ["/usr/bin/ssh", "-T", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", REMOTE_HOST, REMOTE_PYTHON, REMOTE_DISPATCH]
     if REMOTE_HOST
     else [sys.executable, str(BASE / "dispatch.py")]
 )
@@ -150,15 +151,17 @@ def get_bundle(folder):
 def handle(handler):
     url = urlsplit(handler.path)
     action = url.path.removeprefix("/inference/")
-    host = handler.headers.get("Host", "")
+    host = handler.headers.get("Host", "").strip()
+    allow_remote = os.environ.get("SYNCBREAKER_ALLOW_REMOTE", "").strip().lower() in ("1", "true", "yes")
     port = getattr(getattr(handler, "server", None), "server_port", 8024)
     allowed_hosts = {f"127.0.0.1:{port}", f"localhost:{port}", f"[::1]:{port}"}
-    if host not in allowed_hosts:
-        return json_reply(handler, 403, {"error": "本机预览仅接受本机来源。"})
+    if not host or (not allow_remote and host not in allowed_hosts):
+        return json_reply(handler, 403, {"error": "本机预览仅接受本机来源（云端反向代理请使用 --allow-remote 启动）。"})
     try:
         if action == "submit" and handler.command == "POST":
             origin = handler.headers.get("Origin")
-            if origin and origin != "http://" + host:
+            allowed_origins = {f"http://{host}", f"https://{host}"} if allow_remote else {f"http://{host}"}
+            if origin and origin not in allowed_origins:
                 return json_reply(handler, 403, {"error": "提交来源无效。"})
             return submit(handler)
         if action not in ("status", "artifact", "downloads") or handler.command not in (

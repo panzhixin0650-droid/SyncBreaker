@@ -24,7 +24,7 @@
   }
 
   function readServiceBase(container) {
-    const local = ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname) && ["http:", "https:"].includes(location.protocol);
+    const local = ["http:", "https:"].includes(location.protocol) && Boolean(location.hostname);
     const raw = container.dataset.serviceBase || window.SYNCBREAKER_API_BASE || (local && "/inference/");
     if (!raw) return null;
     const url = new URL(raw, document.baseURI);

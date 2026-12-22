@@ -28,6 +28,7 @@
   <a href="#benchmarks"><b>🏆 16/16 指标</b></a> &nbsp;·&nbsp;
   <a href="#extensions"><b>🔬 三大拓展</b></a> &nbsp;·&nbsp;
   <a href="#web-ui"><b>🖥️ Web 平台</b></a> &nbsp;·&nbsp;
+  <a href="#huawei-cloud"><b>☁️ 华为云部署</b></a> &nbsp;·&nbsp;
   <a href="#quickstart"><b>⚡ 快速开始</b></a> &nbsp;·&nbsp;
   <a href="#team"><b>👥 团队与引用</b></a>
 </p>
@@ -246,6 +247,65 @@ SyncBreaker 在肖像与语音公开发布前分别注入不可感知的微小�
 
 ---
 
+<a id="huawei-cloud"></a>
+## ☁️ 华为云 ModelArts & AutoDL 一键部署指南
+
+本项目已完成 **华为云华北-北京四 ModelArts 公共资源池（`1 × Tesla V100-PCIE-32GB` / `8 vCPUs` / `64 GiB`）** 全链路部署与实机联调，同时兼容 **AutoDL（RTX 4090 / A100 / H800）** 与任意 Linux CUDA 服务器。在 `≤ 36 GB` 显存显卡上自动触发 [`syncbreaker/huawei_memory.py`](syncbreaker/huawei_memory.py) 激活检查点与 3 阶段子进程显存释放，单卡 V100 峰值显存稳定在 **~18.7–19.0 GB**（远低于 32 GB 上限），完整跑通上传保护、Hallo 渲染与 SyncNet 评分回传。
+
+<div align="center">
+  <img src="docs/media/huawei_console.jpg" width="90%" alt="华为云华北-北京四 ModelArts V100 公共资源池部署实例控制台" />
+  <br>
+  <sub>华为云 ModelArts 实机部署配置：华北-北京四 · 公共资源池 · <code>1 * Vnt1(32GB) | 8 vCPUs | 64 GiB</code></sub>
+</div>
+
+### 第 1 步：选择云端实例并执行一键脚本（华为云 / AutoDL 通用）
+
+- **华为云 ModelArts**：华北-北京四 → Notebook → `GPU: 1*Vnt1(32GB) | CPU: 8核 64GB` → PyTorch 2.x / Python 3.10 镜像 → 挂载 ≥ 50 GB 持久化云硬盘并开启 SSH。
+- **AutoDL**：任选 `≥ 24 GB` 显存显卡（推荐 RTX 4090 24GB / A100 / H800）→ PyTorch 2.x + Python 3.10 镜像（内置学术加速与 6006 自定义服务端口）。
+
+```bash
+git clone https://github.com/panzhixin0650-droid/SyncBreaker.git
+cd SyncBreaker
+# 若容器尚未安装 ffmpeg，先执行：sudo apt-get update && sudo apt-get install -y ffmpeg
+bash scripts/setup_cloud.sh
+```
+
+> **为什么这套脚本不容易踩坑？**[`scripts/setup_cloud.sh`](scripts/setup_cloud.sh) 自动做了 5 项防翻车保护：① **保留宿主 CUDA PyTorch**（不覆盖云镜像原生 CUDA 驱动）；② **纯 wheel 零编译依赖**（易卡死的 `dlib` 已剥离至可选 `requirements-optional.txt`，在线服务/渲染/SyncNet 均无需 `dlib`）；③ **国内镜像自动拉全权重**（经 `hf-mirror.com` 拉取 Hallo，同时预下载 SyncNet v2 与 `s3fd-619a316812.pth` 防评分阶段断网，亦支持 `WEIGHTS_ARCHIVE=/path/to/weights.tar.gz bash scripts/setup_cloud.sh` 直接离线解压网盘整包）；④ **自动建立 `vendor/hallo/pretrained_models` 软链并逐项校验权重非空**；⑤ **严格 GPU + 模块导入自检**，看到 `READY` 即保证可运行。
+
+### 第 2 步：启动在线保护服务（按云平台任选其一）
+
+- **方式 A · AutoDL 零配置直连（最省事，免 SSH 隧道）**：
+  ```bash
+  python3 frontend/serve_preview.py --host 0.0.0.0 --port 6006 --allow-remote
+  # 启动后直接在 AutoDL 控制台点击「自定义服务」按钮，打开页面进入「人像保护服务」即可在线实测
+  ```
+- **方式 B · 华为云 ModelArts 容器内直启 + SSH 端口转发（推荐）**：
+  ```bash
+  # ① 在华为云 Notebook 终端启动（自动识别本机 V100 并启用激活检查点）
+  python3 frontend/serve_preview.py --host 127.0.0.1 --port 8024
+  # ② 在本地电脑终端建立端口转发，随后浏览器访问 http://127.0.0.1:8024/#service
+  ssh -N -L 8024:127.0.0.1:8024 -p <modelarts_ssh_port> ma-user@<modelarts_ssh_host>
+  ```
+- **方式 C · 本机前端 + SSH 远程调度华为云 V100（适合长期联调）**：
+  先在本地 `~/.ssh/config` 配好免密密钥登录并验证 `ssh -o BatchMode=yes huawei-v100 true` 无密码返回成功：
+  ```ini
+  Host huawei-v100
+      HostName <modelarts_ssh_host>
+      Port <modelarts_ssh_port>
+      User ma-user
+      IdentityFile ~/.ssh/<your_key>
+      StrictHostKeyChecking accept-new
+  ```
+  随后在本机克隆的仓库中启动前端桥接：
+  ```bash
+  SYNCBREAKER_BACKEND_SSH="huawei-v100" \
+  SYNCBREAKER_BACKEND_PYTHON="/path/to/huawei/python3" \
+  SYNCBREAKER_BACKEND_DISPATCH="/home/ma-user/work/SyncBreaker/service/dispatch.py" \
+  python3 frontend/serve_preview.py
+  ```
+
+---
+
 <a id="quickstart"></a>
 ## ⚡ 快速开始
 
@@ -260,31 +320,36 @@ python3 frontend/serve_preview.py
 # 浏览器访问 http://127.0.0.1:8024/（支持 --port 更换端口）
 ```
 
-### 2. GPU 环境配置与公开预训练权重准备（约 11.2 GB）
+### 2. 手动 GPU 环境配置与公开权重拉取（约 11.3 GB；如已执行 `bash scripts/setup_cloud.sh` 可跳过本节）
 
-本项目全部采用官方公开预训练权重（无额外私有训练权重），不纳入 Git 仓库；运行优化与评测前请先确保系统已安装 **`ffmpeg`**（如 Ubuntu `sudo apt-get install -y ffmpeg` / macOS `brew install ffmpeg`）：
+本项目全部采用官方公开预训练权重（无额外私有训练权重），不纳入 Git 仓库；运行前请确保系统已安装 **`ffmpeg`** 与 **`curl`**：
 
 ```bash
-# ① 安装 Python 依赖（已锁定 diffusers==0.27.2 与兼容版本 huggingface_hub<0.26）与白盒目标推理库
+# ① 安装核心依赖（已锁定 diffusers==0.27.2、huggingface_hub<0.26、numpy<2.0、moviepy==1.0.3）
+#    注：云端镜像若已预装 CUDA PyTorch，建议直接运行 bash scripts/setup_cloud.sh 以免覆盖宿主 torch
 pip install -r requirements.txt
 git clone https://github.com/fudan-generative-vision/hallo.git vendor/hallo
 git -C vendor/hallo checkout 8fd7c572a3d43c2a9c1a5473219ce4fc1b6e3ed2
 git -C vendor/hallo apply ../../patches/xformers-import.patch   # PyTorch 2 原生 SDPA 兼容补丁
 git clone https://github.com/joonson/syncnet_python.git vendor/syncnet_python
 
-# ② 拉取 Hallo 全量公开权重（沿用已安装的 huggingface-cli，请勿执行 -U 升级以免破坏 diffusers 兼容约束；国内网络通过 hf-mirror.com 加速直连）
-HF_ENDPOINT=https://hf-mirror.com huggingface-cli download fudan-generative-ai/hallo \
-  --local-dir assets/pretrained_models
+# ② 拉取 Hallo 全量公开权重并建软链（请勿 -U 升级 huggingface_hub；国内通过 hf-mirror.com 直连）
+HF_ENDPOINT=https://hf-mirror.com python3 -c '
+from huggingface_hub import snapshot_download
+snapshot_download("fudan-generative-ai/hallo", local_dir="assets/pretrained_models")
+'
+ln -sfn "$(pwd)/assets/pretrained_models" vendor/hallo/pretrained_models
 
-# ③ 拉取评测权重（SyncNet v2 与 Dlib 68 点关键点模型）
-mkdir -p assets/metrics
+# ③ 拉取 SyncNet v2 与 S3FD 人脸检测缓存权重（原子落盘防半截文件）
+mkdir -p assets/metrics .cache/torch/hub/checkpoints
 (cd vendor/syncnet_python && bash download_model.sh)
-cp vendor/syncnet_python/data/syncnet_v2.model assets/metrics/syncnet_v2.model
-curl -L http://dlib.net/files/shape_predictor_68_face_landmarks.dat.bz2 \
-  | bunzip2 > assets/metrics/shape_predictor_68_face_landmarks.dat
+cp -f vendor/syncnet_python/data/syncnet_v2.model assets/metrics/syncnet_v2.model
+curl -fL "https://www.adrianbulat.com/downloads/python-fan/s3fd-619a316812.pth" \
+  -o .cache/torch/hub/checkpoints/s3fd-619a316812.pth.tmp \
+  && mv -f .cache/torch/hub/checkpoints/s3fd-619a316812.pth.tmp .cache/torch/hub/checkpoints/s3fd-619a316812.pth
 ```
 
-> 权重来源清单：[Hallo 官方 HuggingFace 库](https://huggingface.co/fudan-generative-ai/hallo) · [SyncNet v2](https://github.com/joonson/syncnet_python) · [Dlib 68-Point Landmark](http://dlib.net/files/shape_predictor_68_face_landmarks.dat.bz2)。若需复跑 8 种净化防御中的官方 `WavePurifier` 连续 SDE 语音净化器（[`syncbreaker/wavepurifier.py`](syncbreaker/wavepurifier.py)），需另行准备上游 `WavePurifier` 代码与权重清单（`vendor/WavePurifier_public/SOURCE.json`、`evidence/wavepurifier-weights.json`）及独立兼容环境（`noisereduce==2.0.1`、`wavio==0.0.4`、`torchsde`）。
+> 权重来源清单：[Hallo 官方 HuggingFace 库](https://huggingface.co/fudan-generative-ai/hallo) · [SyncNet v2](https://github.com/joonson/syncnet_python) · [S3FD 检测器](https://www.adrianbulat.com/downloads/python-fan/s3fd-619a316812.pth)。如需离线复跑 Dlib 68 点 M-LMD 或 8 种净化防御中的 `WavePurifier`（[`syncbreaker/wavepurifier.py`](syncbreaker/wavepurifier.py)），参见 [`requirements-optional.txt`](requirements-optional.txt)（`dlib` 权重可由 [`shape_predictor_68_face_landmarks.dat.bz2`](http://dlib.net/files/shape_predictor_68_face_landmarks.dat.bz2) 原子解压至 `assets/metrics/shape_predictor_68_face_landmarks.dat`）。
 
 ### 3. 单样本保护、拓展音频算法切换与华为云 V100 在线服务
 
@@ -312,8 +377,9 @@ python3 -m syncbreaker.dual_path_8khz \
   --models-dir assets/pretrained_models \
   --mode dual_eq_31 --emit-8k
 
-# 4) 通过 SSH 桥接华为云 ModelArts V100（32 GB）后端启动在线保护服务（本机无 GPU 也可实时生成）
+# 4) 通过 SSH 桥接华为云 ModelArts V100（32 GB）后端启动在线保护服务（详见上方「华为云一键部署指南」）
 SYNCBREAKER_BACKEND_SSH="<your_ssh_host>" \
+SYNCBREAKER_BACKEND_PYTHON="/path/to/huawei/venv/bin/python" \
 SYNCBREAKER_BACKEND_DISPATCH="/path/to/SyncBreaker/service/dispatch.py" \
 python3 frontend/serve_preview.py
 ```
@@ -340,9 +406,11 @@ SyncBreaker/
 ├── experiments/        # Hallo 分支对齐评测、重采样双路径与频谱/跨注意力机理提取脚本
 ├── results/            # 100 对 16/16 全量指标 JSON、三大拓展百对明细 JSON、800 段净化摘要与 300-DPI 学术图
 ├── examples/           # 开箱即用的 512×512 测试人像与 16 kHz 驱动语音
-├── docs/media/         # README 演示循环动图与 Web 界面预览图
+├── scripts/            # 华为云 ModelArts / AutoDL 通用一键环境配置与权重部署脚本（setup_cloud.sh）
+├── docs/media/         # README 演示循环动图、论文框架图、华为云控制台与 Web 界面预览图
 ├── patches/            # Hallo PyTorch 2 原生 SDPA 可选 xformers 导入兼容补丁
-└── requirements.txt    # 完整 Python 依赖清单
+├── requirements.txt          # 核心运行与在线保护依赖（纯 wheel 友好，免编译报错）
+└── requirements-optional.txt # 可选离线 M-LMD（dlib）与净化防御扩展依赖
 ```
 
 ---
