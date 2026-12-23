@@ -72,6 +72,7 @@ fi
 
 SYNCNET_SHA="961e8696f888fce4f3f3a6c3d5b3267cf5b343100b238e79b2659bff2c605442"
 S3FD_SHA="619a31681264d3f7f7fc7a16a42cbbe8b23f31a256f75a366e5a1bcd59b33543"
+FAN2D_SHA="cd938726adb1f15f361263cce2db9cb820c42585fa8796ec72ce19107f369a46"
 file_sha256() {
   "$PYTHON_BIN" -c 'import hashlib,sys; h=hashlib.sha256(); f=open(sys.argv[1],"rb"); [h.update(c) for c in iter(lambda:f.read(1<<20),b"")]; print(h.hexdigest())' "$1"
 }
@@ -135,6 +136,9 @@ snapshot_download("fudan-generative-ai/hallo", local_dir="assets/pretrained_mode
     "${HF_MIRROR}/chunyu-li/face-alignment/resolve/main/s3fd-619a316812.pth" \
     "${HF_MIRROR}/n0x1103/s3fd/resolve/main/s3fd-619a316812.pth" \
     "https://www.adrianbulat.com/downloads/python-fan/s3fd-619a316812.pth"
+  download_verified ".cache/torch/hub/checkpoints/2DFAN4-cd938726ad.zip" "$FAN2D_SHA" \
+    "${HF_MIRROR}/chunyu-li/face-alignment/resolve/main/2DFAN4-cd938726ad.zip" \
+    "https://www.adrianbulat.com/downloads/python-fan/2DFAN4-cd938726ad.zip"
 else
   echo "  SKIP_WEIGHTS=1 set; expecting weights already placed under assets/ and .cache/."
 fi
@@ -164,6 +168,11 @@ done
   || { echo "[ERROR] Corrupted assets/metrics/syncnet_v2.model (SHA-256 mismatch)"; exit 1; }
 [ "$(file_sha256 "$ROOT/.cache/torch/hub/checkpoints/s3fd-619a316812.pth")" = "$S3FD_SHA" ] \
   || { echo "[ERROR] Corrupted .cache/torch/hub/checkpoints/s3fd-619a316812.pth (SHA-256 mismatch)"; exit 1; }
+if [ -f "$ROOT/.cache/torch/hub/checkpoints/2DFAN4-cd938726ad.zip" ] || { [ -z "$WEIGHTS_ARCHIVE" ] && [ "$SKIP_WEIGHTS" != "1" ]; }; then
+  [ -s "$ROOT/.cache/torch/hub/checkpoints/2DFAN4-cd938726ad.zip" ] \
+    && [ "$(file_sha256 "$ROOT/.cache/torch/hub/checkpoints/2DFAN4-cd938726ad.zip")" = "$FAN2D_SHA" ] \
+    || { echo "[ERROR] Missing or corrupted .cache/torch/hub/checkpoints/2DFAN4-cd938726ad.zip"; exit 1; }
+fi
 
 echo "=== [6/6] Running strict GPU, import & activation-checkpointing self-check ==="
 REQUIRE_GPU="$REQUIRE_GPU" PYTHONPATH="$ROOT:$ROOT/vendor/hallo:$ROOT/vendor/syncnet_python" "$PYTHON_BIN" - <<'PY'

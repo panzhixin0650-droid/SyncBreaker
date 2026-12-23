@@ -55,17 +55,45 @@ class Evaluator:
     def __init__(self,device='cuda'):
         from .gpu_pool import verify_mask
         verify_mask()
-        from pytorch_fid.inception import InceptionV3
         import face_alignment
+        self.root=Path(__file__).resolve().parents[1]
         self.device=torch.device(device)
-        self.inception=InceptionV3([InceptionV3.BLOCK_INDEX_BY_DIM[2048]]).to(self.device).eval()
-        self.face=face_alignment.FaceAlignment(face_alignment.LandmarksType.TWO_D,
-                     device=str(self.device),flip_input=False,compile=False)
-        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'vendor/syncnet_python'))
+        self._inception=None
+        hub_dir=self.root/'.cache/torch/hub'
+        if (hub_dir/'checkpoints').is_dir():
+            torch.hub.set_dir(str(hub_dir))
+        s3fd_path=None
+        for rel in ('.cache/torch/hub/checkpoints/s3fd-619a316812.pth',
+                    'public_cache/torch/hub/checkpoints/s3fd-619a316812.pth'):
+            cand=self.root/rel
+            if cand.is_file() and cand.stat().st_size>0:
+                s3fd_path=str(cand)
+                break
+        det_kwargs={'path_to_detector':s3fd_path} if s3fd_path else {}
+        self.face=None
+        self._sfd_only=None
+        try:
+            import inspect
+            fa_kwargs={'device':str(self.device),'flip_input':False,'face_detector_kwargs':det_kwargs}
+            if 'compile' in inspect.signature(face_alignment.FaceAlignment.__init__).parameters:
+                fa_kwargs['compile']=False
+            self.face=face_alignment.FaceAlignment(face_alignment.LandmarksType.TWO_D,**fa_kwargs)
+        except Exception as exc:
+            print(f'[WARN] FaceAlignment init failed ({exc!r}); falling back to SFD-only face detector (M-LMD disabled).',file=sys.stderr)
+            from face_alignment.detection.sfd import FaceDetector as SFDDetector
+            self._sfd_only=SFDDetector(str(self.device),**det_kwargs)
+        sys.path.insert(0,str(self.root/'vendor/syncnet_python'))
         from SyncNetModel import S
         self.sync=S(num_layers_in_fc_layers=1024).to(self.device).eval()
-        weights=torch.load('assets/metrics/syncnet_v2.model',map_location='cpu',weights_only=True)
+        weights=torch.load(str(self.root/'assets/metrics/syncnet_v2.model'),map_location='cpu',weights_only=True)
         self.sync.load_state_dict(weights,strict=True)
+
+    @property
+    def inception(self):
+        if self._inception is None:
+            from pytorch_fid.inception import InceptionV3
+            self._inception=InceptionV3([InceptionV3.BLOCK_INDEX_BY_DIM[2048]]).to(self.device).eval()
+        return self._inception
 
     @torch.no_grad()
     def fid_features(self,frames,batch_size=32):
@@ -79,15 +107,17 @@ class Evaluator:
     @torch.no_grad()
     def geometry(self,frames,batch_size=16):
         boxes=[];landmarks=[]
+        detector=self.face.face_detector if self.face is not None else self._sfd_only
         for start in range(0,len(frames),batch_size):
             array=np.array(frames[start:start+batch_size])
             x=torch.from_numpy(array).permute(0,3,1,2).to(self.device,dtype=torch.float32)
-            detected=self.face.face_detector.detect_from_batch(x)
+            detected=detector.detect_from_batch(x)
             selected=[]
             for candidates in detected:
                 candidates=sorted(candidates,key=lambda b:float((b[2]-b[0])*(b[3]-b[1])),reverse=True)
                 selected.append(candidates[:1])
-            points=self.face.get_landmarks_from_batch(x,detected_faces=selected)
+            points=(self.face.get_landmarks_from_batch(x,detected_faces=selected)
+                    if self.face is not None else [[] for _ in selected])
             for candidates,p in zip(selected,points):
                 boxes.append(np.asarray(candidates[0][:4],dtype=np.float32) if len(candidates) else np.full(4,np.nan,dtype=np.float32))
                 landmarks.append(np.asarray(p,dtype=np.float32).reshape(-1,2)[:68] if len(p) else np.full((68,2),np.nan,dtype=np.float32))

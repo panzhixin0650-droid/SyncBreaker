@@ -270,7 +270,7 @@ cd SyncBreaker
 bash scripts/setup_cloud.sh
 ```
 
-> **为什么这套脚本实机零翻车？**[`scripts/setup_cloud.sh`](scripts/setup_cloud.sh) 已在全新空白华为云 ModelArts V100 实例上完整实测，内置 5 项防踩坑保护：① **硬锁定宿主 CUDA PyTorch**（自动生成 `-c` 约束文件锁定容器原装 `torch/torchvision/torchaudio`，彻底防止第三方包反向覆盖 V100 CUDA 核，并清理覆盖 `onnxruntime-gpu` 的 CPU 版 `onnxruntime`）；② **锁定全套兼容 wheel 依赖**（`mediapipe<0.10.30` 保留 `mp.solutions`、`audio-separator==0.17.2`、`protobuf<5`、`opencv<4.12`，剥离易编译失败的 `dlib` 至可选 `requirements-optional.txt`）；③ **国内镜像 + SHA-256 校验自动拉全权重**（经 `hf-mirror.com` 高速拉取 Hallo、SyncNet v2 与 `s3fd-619a316812.pth` 并校验哈希，亦支持 `WEIGHTS_ARCHIVE=/path/to/weights.tar.gz bash scripts/setup_cloud.sh` 离线解压）；④ **自动建立 `pretrained_models` 与 `vendor/hallo/pretrained_models` 双软链并校验关键权重**；⑤ **严格 GPU 矩阵核 + 全模块导入自检**，打印 `READY` 即保证可端到端运行。
+> **为什么这套脚本实机零翻车？**[`scripts/setup_cloud.sh`](scripts/setup_cloud.sh) 已在全新空白华为云 ModelArts V100 实例上完整实测，内置 5 项防踩坑保护：① **硬锁定宿主 CUDA PyTorch**（自动生成 `-c` 约束文件锁定容器原装 `torch/torchvision/torchaudio`，彻底防止第三方包反向覆盖 V100 CUDA 核，并清理覆盖 `onnxruntime-gpu` 的 CPU 版 `onnxruntime`）；② **锁定全套兼容 wheel 依赖**（`mediapipe<0.10.30` 保留 `mp.solutions`、`audio-separator==0.17.2`、`protobuf<5`、`opencv<4.12`，剥离易编译失败的 `dlib` 至可选 `requirements-optional.txt`）；③ **国内镜像 + SHA-256 校验自动拉全权重**（经 `hf-mirror.com` 高速拉取 Hallo、SyncNet v2、`s3fd-619a316812.pth` 与 `2DFAN4` 关键点权重并校验哈希，亦支持 `WEIGHTS_ARCHIVE=/path/to/weights.tar.gz bash scripts/setup_cloud.sh` 离线解压）；④ **自动建立 `pretrained_models` 与 `vendor/hallo/pretrained_models` 双软链并校验关键权重**；⑤ **严格 GPU 矩阵核 + 全模块导入自检**，打印 `READY` 即保证可端到端运行。
 
 ### 第 2 步：启动在线保护服务（按云平台任选其一）
 
