@@ -7,7 +7,7 @@
 *Stage-Aware Multimodal Proactive Protection for Audio-Driven Talking Head Generation*
 
 <p>
-  <b>潘治鑫</b><sup>1*</sup> &emsp; <b>蔺钶童</b><sup>1</sup> &emsp;&nbsp;|&nbsp;&emsp; 指导教师：<b>毛先领</b> &emsp; 助教：<b>孙瑞卿、崔琛浩</b>
+  <b>潘治鑫</b><sup>1*</sup> &emsp; <b>蔺钶童</b><sup>1</sup> &emsp;&nbsp;|&nbsp;&emsp; 指导教师：<b>毛先领</b> &emsp; 助教：<b>孙瑞卿、崔琛浩、黄睿勤</b>
   <br>
   <sup>1</sup>北京理工大学 计算机学院 · 《语音识别与合成》课程大作业（非开源论文从零独立复现与深度拓展）
 </p>
@@ -17,6 +17,7 @@
   <a href="https://github.com/fudan-generative-vision/hallo"><img src="https://img.shields.io/badge/Target%20Model-Hallo%20(Public)-0070C0.svg?style=flat-square" alt="Hallo"></a>
   <img src="https://img.shields.io/badge/Benchmark-16%2F16%20Surpassed-2ea44f.svg?style=flat-square" alt="16/16 Surpassed">
   <img src="https://img.shields.io/badge/Extensions-3%20Real--World%20Studies-f57c00.svg?style=flat-square" alt="3 Extensions">
+  <a href="https://pan.baidu.com/s/1s-qDmvJfVAsnt7P5Yfih8A?pwd=mw4f"><img src="https://img.shields.io/badge/Weights-Baidu%20Netdisk%20(pwd%3A%20mw4f)-2932e1.svg?style=flat-square" alt="Baidu Netdisk Weights"></a>
   <img src="https://img.shields.io/badge/Cloud-Huawei%20ModelArts%20V100-7b1fa2.svg?style=flat-square" alt="Huawei Cloud V100">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776ab.svg?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
 </p>
@@ -267,10 +268,17 @@ SyncBreaker 在肖像与语音公开发布前分别注入不可感知的微小�
 git clone https://github.com/panzhixin0650-droid/SyncBreaker.git
 cd SyncBreaker
 # 若容器尚未安装 ffmpeg，先执行：sudo apt-get update && sudo apt-get install -y ffmpeg
+
+# 方式 A：在线自动拉取公开权重并一键完成环境配置（国内默认走 hf-mirror.com，推荐）
 bash scripts/setup_cloud.sh
+
+# 方式 B：使用百度网盘离线权重包（下载 SyncBreaker_Weights/ 后校验并一键解压部署）
+# 网盘链接：https://pan.baidu.com/s/1s-qDmvJfVAsnt7P5Yfih8A?pwd=mw4f  提取码：mw4f
+(cd /path/to/SyncBreaker_Weights && sha256sum -c SHA256SUMS.txt)
+WEIGHTS_ARCHIVE=/path/to/SyncBreaker_Weights/syncbreaker_weights.tar bash scripts/setup_cloud.sh
 ```
 
-> **为什么这套脚本实机零翻车？**[`scripts/setup_cloud.sh`](scripts/setup_cloud.sh) 已在全新空白华为云 ModelArts V100 实例上完整实测，内置 5 项防踩坑保护：① **硬锁定宿主 CUDA PyTorch**（自动生成 `-c` 约束文件锁定容器原装 `torch/torchvision/torchaudio`，彻底防止第三方包反向覆盖 V100 CUDA 核，并清理覆盖 `onnxruntime-gpu` 的 CPU 版 `onnxruntime`）；② **锁定全套兼容 wheel 依赖**（`mediapipe<0.10.30` 保留 `mp.solutions`、`audio-separator==0.17.2`、`protobuf<5`、`opencv<4.12`，剥离易编译失败的 `dlib` 至可选 `requirements-optional.txt`）；③ **国内镜像 + SHA-256 校验自动拉全权重**（经 `hf-mirror.com` 高速拉取 Hallo、SyncNet v2、`s3fd-619a316812.pth` 与 `2DFAN4` 关键点权重并校验哈希，亦支持 `WEIGHTS_ARCHIVE=/path/to/weights.tar.gz bash scripts/setup_cloud.sh` 离线解压）；④ **自动建立 `pretrained_models` 与 `vendor/hallo/pretrained_models` 双软链并校验关键权重**；⑤ **严格 GPU 矩阵核 + 全模块导入自检**，打印 `READY` 即保证可端到端运行。
+> **为什么这套脚本实机零翻车？**[`scripts/setup_cloud.sh`](scripts/setup_cloud.sh) 已在全新空白华为云 ModelArts V100 实例上完整实测，内置 5 项防踩坑保护：① **硬锁定宿主 CUDA PyTorch**（自动生成 `-c` 约束文件锁定容器原装 `torch/torchvision/torchaudio`，彻底防止第三方包反向覆盖 V100 CUDA 核，并清理覆盖 `onnxruntime-gpu` 的 CPU 版 `onnxruntime`）；② **锁定全套兼容 wheel 依赖**（`mediapipe<0.10.30` 保留 `mp.solutions`、`audio-separator==0.17.2`、`protobuf<5`、`opencv<4.12`，剥离易编译失败的 `dlib` 至可选 `requirements-optional.txt`）；③ **双通道权重准备 + SHA-256 校验**（支持 `hf-mirror.com` 自动拉取，亦支持通过上方百度网盘离线权重包 `WEIGHTS_ARCHIVE=/path/to/syncbreaker_weights.tar bash scripts/setup_cloud.sh` 一键解压）；④ **自动建立 `pretrained_models` 与 `vendor/hallo/pretrained_models` 双软链并校验关键权重**；⑤ **严格 GPU 矩阵核 + 全模块导入自检**，打印 `READY` 即保证可端到端运行。
 
 ### 第 2 步：启动在线保护服务（按云平台任选其一）
 
@@ -320,9 +328,22 @@ python3 frontend/serve_preview.py
 # 浏览器访问 http://127.0.0.1:8024/（支持 --port 更换端口）
 ```
 
-### 2. 手动 GPU 环境配置与公开权重拉取（约 11.3 GB；如已执行 `bash scripts/setup_cloud.sh` 可跳过本节）
+<a id="weights"></a>
+### 2. 预训练权重下载（百度网盘离线包 / 国内镜像自动拉取，约 11.4 GB）
 
-本项目全部采用官方公开预训练权重（无额外私有训练权重），不纳入 Git 仓库；运行前请确保系统已安装 **`ffmpeg`** 与 **`curl`**：
+本项目全部采用官方公开预训练权重（涵盖 Hallo 主干、SD v1.5、VAE、Motion Module、Wav2Vec 2.0、`Kim_Vocal_2`、`SyncNet v2`、`S3FD` 与 `2DFAN4`，无私有训练权重），不纳入 Git 仓库，提供以下两种获取方式（如已执行 `bash scripts/setup_cloud.sh` 可跳过本节）：
+
+| 获取方式 | 下载地址 / 命令 | 适用场景 |
+| :--- | :--- | :--- |
+| **百度网盘离线权重包**（`SyncBreaker_Weights`） | **链接**：[https://pan.baidu.com/s/1s-qDmvJfVAsnt7P5Yfih8A?pwd=mw4f](https://pan.baidu.com/s/1s-qDmvJfVAsnt7P5Yfih8A?pwd=mw4f)<br>**提取码**：`mw4f`（含 `syncbreaker_weights.tar` 与 `SHA256SUMS.txt`） | 课程验收直下、内网/离线机器部署 |
+| **国内镜像自动拉取**（`hf-mirror.com`） | `bash scripts/setup_cloud.sh` | 华为云 / AutoDL 免手动传大文件 |
+
+- **使用百度网盘权重包一键部署**：下载 `SyncBreaker_Weights/`（含 `syncbreaker_weights.tar` 与 `SHA256SUMS.txt`）后执行：
+  ```bash
+  (cd /path/to/SyncBreaker_Weights && sha256sum -c SHA256SUMS.txt)
+  WEIGHTS_ARCHIVE=/path/to/SyncBreaker_Weights/syncbreaker_weights.tar bash scripts/setup_cloud.sh
+  ```
+- **或手动分步配置 GPU 环境与拉取权重**（运行前请确保系统已安装 **`ffmpeg`** 与 **`curl`**）：
 
 ```bash
 # ① 安装核心依赖（已锁定 diffusers==0.27.2、huggingface_hub<0.26、numpy<2.0、moviepy==1.0.3）
@@ -430,7 +451,7 @@ SyncBreaker/
 | **蔺钶童**（`1120242181`） | 核心成员 · 华为云与前端部署及文档视觉负责人 | 主导华为云 ModelArts（华北-北京四 `Tesla V100-PCIE-32GB`）生产级推理环境适配、显存调控验证与在线保护服务全链路云端部署运维；全面负责单页多视图演示平台与三大拓展交互面板的前端部署与体验优化、结项技术报告体系化编撰精排及结项答辩 PPT 视觉架构与动态演播制作。 |
 
 ### 🙏 致谢与伦理声明
-- 衷心感谢 **毛先领老师** 与 **孙瑞卿、崔琛浩助教** 在课程学习与项目实践中的悉心指导，同时致谢 **SyncBreaker** 原论文作者与复旦大学 **Hallo** 开源社区。
+- 衷心感谢 **毛先领老师** 与 **孙瑞卿、崔琛浩、黄睿勤助教** 在课程学习与项目实践中的悉心指导，同时致谢 **SyncBreaker** 原论文作者提出的研究框架与复旦大学 **Hallo** 开源社区公开的模型权重及推理代码。
 - 本项目仅用于**主动肖像与声纹隐私防御研究及教学演示**，旨在防止未经授权的深度伪造滥用；请遵守相关法律法规与数据隐私规范。
 
 ### 📜 Citation
