@@ -274,8 +274,8 @@ bash scripts/setup_cloud.sh
 
 # 方式 B：使用百度网盘离线权重包（下载 SyncBreaker_Weights/ 后校验并一键解压部署）
 # 网盘链接：https://pan.baidu.com/s/1s-qDmvJfVAsnt7P5Yfih8A?pwd=mw4f  提取码：mw4f
-(cd /path/to/SyncBreaker_Weights && sha256sum -c SHA256SUMS.txt)
-WEIGHTS_ARCHIVE=/path/to/SyncBreaker_Weights/syncbreaker_weights.tar bash scripts/setup_cloud.sh
+(cd /path/to/SyncBreaker_Weights && sha256sum -c SHA256SUMS.txt) && \
+  WEIGHTS_ARCHIVE=/path/to/SyncBreaker_Weights/syncbreaker_weights.tar bash scripts/setup_cloud.sh
 ```
 
 > **为什么这套脚本实机零翻车？**[`scripts/setup_cloud.sh`](scripts/setup_cloud.sh) 已在全新空白华为云 ModelArts V100 实例上完整实测，内置 5 项防踩坑保护：① **硬锁定宿主 CUDA PyTorch**（自动生成 `-c` 约束文件锁定容器原装 `torch/torchvision/torchaudio`，彻底防止第三方包反向覆盖 V100 CUDA 核，并清理覆盖 `onnxruntime-gpu` 的 CPU 版 `onnxruntime`）；② **锁定全套兼容 wheel 依赖**（`mediapipe<0.10.30` 保留 `mp.solutions`、`audio-separator==0.17.2`、`protobuf<5`、`opencv<4.12`，剥离易编译失败的 `dlib` 至可选 `requirements-optional.txt`）；③ **双通道权重准备 + SHA-256 校验**（支持 `hf-mirror.com` 自动拉取，亦支持通过上方百度网盘离线权重包 `WEIGHTS_ARCHIVE=/path/to/syncbreaker_weights.tar bash scripts/setup_cloud.sh` 一键解压）；④ **自动建立 `pretrained_models` 与 `vendor/hallo/pretrained_models` 双软链并校验关键权重**；⑤ **严格 GPU 矩阵核 + 全模块导入自检**，打印 `READY` 即保证可端到端运行。
@@ -335,13 +335,13 @@ python3 frontend/serve_preview.py
 
 | 获取方式 | 下载地址 / 命令 | 适用场景 |
 | :--- | :--- | :--- |
-| **百度网盘离线权重包**（`SyncBreaker_Weights`） | **链接**：[https://pan.baidu.com/s/1s-qDmvJfVAsnt7P5Yfih8A?pwd=mw4f](https://pan.baidu.com/s/1s-qDmvJfVAsnt7P5Yfih8A?pwd=mw4f)<br>**提取码**：`mw4f`（含 `syncbreaker_weights.tar` 与 `SHA256SUMS.txt`） | 课程验收直下、内网/离线机器部署 |
+| **百度网盘离线权重包**（`SyncBreaker_Weights`） | **链接**：[https://pan.baidu.com/s/1s-qDmvJfVAsnt7P5Yfih8A?pwd=mw4f](https://pan.baidu.com/s/1s-qDmvJfVAsnt7P5Yfih8A?pwd=mw4f)<br>**提取码**：`mw4f`（含 `syncbreaker_weights.tar` 与 `SHA256SUMS.txt`） | 课程验收直下、免拉取大权重（仅权重本地导入，依赖与上游仓库仍需常规联网安装） |
 | **国内镜像自动拉取**（`hf-mirror.com`） | `bash scripts/setup_cloud.sh` | 华为云 / AutoDL 免手动传大文件 |
 
-- **使用百度网盘权重包一键部署**：下载 `SyncBreaker_Weights/`（含 `syncbreaker_weights.tar` 与 `SHA256SUMS.txt`）后执行：
+- **使用百度网盘权重包一键部署**：下载 `SyncBreaker_Weights/`（含 `syncbreaker_weights.tar` 与 `SHA256SUMS.txt`）后执行（校验通过后自动解压并安装环境）：
   ```bash
-  (cd /path/to/SyncBreaker_Weights && sha256sum -c SHA256SUMS.txt)
-  WEIGHTS_ARCHIVE=/path/to/SyncBreaker_Weights/syncbreaker_weights.tar bash scripts/setup_cloud.sh
+  (cd /path/to/SyncBreaker_Weights && sha256sum -c SHA256SUMS.txt) && \
+    WEIGHTS_ARCHIVE=/path/to/SyncBreaker_Weights/syncbreaker_weights.tar bash scripts/setup_cloud.sh
   ```
 - **或手动分步配置 GPU 环境与拉取权重**（运行前请确保系统已安装 **`ffmpeg`** 与 **`curl`**）：
 
