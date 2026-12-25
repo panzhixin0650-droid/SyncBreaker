@@ -1,15 +1,15 @@
 <div align="center">
 
-# 🛡️ SyncBreaker
+# SyncBreaker
 
-### 音频驱动说话人像生成的主动多模态保护：非开源复现、16/16 全指标超越与三大现实场景拓展
+### 音频驱动说话人像生成的主动多模态保护：非开源复现、双数据集 16/16 指标超越与三项现实场景拓展
 
 *Stage-Aware Multimodal Proactive Protection for Audio-Driven Talking Head Generation*
 
 <p>
   <b>潘治鑫</b><sup>1*</sup> &emsp; <b>蔺钶童</b><sup>1</sup> &emsp;&nbsp;|&nbsp;&emsp; 指导教师：<b>毛先领</b> &emsp; 助教：<b>孙瑞卿、崔琛浩、黄睿勤</b>
   <br>
-  <sup>1</sup>北京理工大学 计算机学院 · 《语音识别与合成》课程大作业（非开源论文从零独立复现与深度拓展）
+  <sup>1</sup>北京理工大学 计算机学院 · 《语音识别与合成》课程大作业（第 T003 组）
 </p>
 
 <p>
@@ -23,15 +23,15 @@
 </p>
 
 <p>
-  <a href="#showcase"><b>🎬 视觉效果</b></a> &nbsp;·&nbsp;
-  <a href="#framework"><b>🧠 双流架构</b></a> &nbsp;·&nbsp;
-  <a href="#highlights"><b>✨ 核心亮点</b></a> &nbsp;·&nbsp;
-  <a href="#benchmarks"><b>🏆 16/16 指标</b></a> &nbsp;·&nbsp;
-  <a href="#extensions"><b>🔬 三大拓展</b></a> &nbsp;·&nbsp;
-  <a href="#web-ui"><b>🖥️ Web 平台</b></a> &nbsp;·&nbsp;
-  <a href="#huawei-cloud"><b>☁️ 华为云部署</b></a> &nbsp;·&nbsp;
-  <a href="#quickstart"><b>⚡ 快速开始</b></a> &nbsp;·&nbsp;
-  <a href="#team"><b>👥 团队与引用</b></a>
+  <a href="#showcase"><b>效果展示</b></a> &nbsp;·&nbsp;
+  <a href="#framework"><b>方法架构</b></a> &nbsp;·&nbsp;
+  <a href="#highlights"><b>核心改进</b></a> &nbsp;·&nbsp;
+  <a href="#benchmarks"><b>定量结果</b></a> &nbsp;·&nbsp;
+  <a href="#extensions"><b>三项拓展</b></a> &nbsp;·&nbsp;
+  <a href="#web-ui"><b>交互前端</b></a> &nbsp;·&nbsp;
+  <a href="#huawei-cloud"><b>云端部署</b></a> &nbsp;·&nbsp;
+  <a href="#quickstart"><b>快速开始</b></a> &nbsp;·&nbsp;
+  <a href="#team"><b>分工与引用</b></a>
 </p>
 
 </div>
@@ -43,7 +43,7 @@
 ---
 
 <a id="showcase"></a>
-## 🎬 视觉效果速览
+## 效果展示
 
 ### 1. 论文图 5 同款人像 · 双模态联合保护（左：未保护 ｜ 右：MIS + CAF 第五轮联合保护）
 
@@ -97,7 +97,7 @@
 ---
 
 <a id="framework"></a>
-## 🧠 方法原理与双流阶段感知架构
+## 方法原理与双流架构
 
 SyncBreaker 在肖像与语音公开发布前分别注入不可感知的微小对抗扰动，可双路联合防御，亦支持单模态独立部署：
 
@@ -120,14 +120,14 @@ SyncBreaker 在肖像与语音公开发布前分别注入不可感知的微小�
 ---
 
 <a id="highlights"></a>
-## ✨ 核心亮点与五轮突破
+## 核心改进与迭代总结
 
-| 维度 | 核心成果 | 关键技术创新与实测依据 |
+| 维度 | 实测结果 | 主要技术改动与依据 |
 | :--- | :--- | :--- |
-| **🏆 非开源 16/16 全面超越** | **HDTF 8/8 + CelebA-HQ 8/8 全胜** | 定位并修复公开版 Hallo 边缘遮罩负索引越界（36/50 HDTF）与训练/推理双参考帧分支错位（误差 `11–17 dB → <0.01 dB`）；首创 **幂次动量感知保真凸集投影 + 原声条件解耦 + 值投影时序方差与可微 `Kim_Vocal_2` 穿透联合优化** |
-| **🛡️ 8 种净化防御抗击穿** | **800 段实测全面保持有效防护** | 覆盖 JPEG、Resize、DiffPure、DiffShortcut（图像侧）与谱门限、谱减法、DiffWave、WavePurifier（语音侧），净化后联合 Sync 最高仅 `2.643`（未保护基线 `6.175`） |
-| **🔬 三大现实场景百对拓展** | **97/100 · 96/100 · 100/100 全面验证** | 围绕社交窄带重采样、亚帧级剪辑错位、高保真底噪听感三大真实部署短板完成「现象发现 → 控制变量实证 → 物理机理剖析 → 改进方案验证」全闭环 |
-| **☁️ 华为云 V100 + 交互平台** | **峰值显存 ≤ 19.0 GB · 1 分钟免卡预览** | 面向单卡 Tesla V100（32 GB）实现 80 帧五窗口分块反传与激活检查点；提供 5 页面交互式前端与端到端在线上传/三档强度保护/ZIP 报表导出服务 |
+| **双数据集 16/16 指标超越** | **HDTF 8/8、CelebA-HQ 8/8 均优于论文** | 修复公开版 Hallo 边缘遮罩负索引越界（36/50 HDTF）与训练/推理双参考帧分支错位（误差 `11–17 dB → <0.01 dB`）；引入幂次动量感知保真凸集投影、原声条件引导解耦与值投影时序方差 + 可微 `Kim_Vocal_2` 穿透优化 |
+| **8 种预处理净化评测** | **800 段实测保持有效抑制** | 覆盖 JPEG、Resize、DiffPure、DiffShortcut（图像侧）与谱门限、谱减法、DiffWave、WavePurifier（语音侧），净化后联合 Sync 最高仅 `2.643`（未保护基线 `6.175`） |
+| **三项现实场景拓展** | **97/100 · 96/100 · 100/100 均获验证** | 围绕 8 kHz 窄带重采样、≤ 20 ms 毫秒级剪辑偏移与 34 dB 听感底噪问题，分别完成百对控制变量实证、机理分析与加固改进 |
+| **华为云 V100 部署与前端** | **峰值显存 ≤ 19.0 GB，支持免 GPU 预览** | 面向单卡 Tesla V100（32 GB）实现 80 帧五窗口分块反传与激活检查点；配套 5 模块 Web 前端，支持自定义上传、三档强度保护与 ZIP 报表导出 |
 
 <div align="center">
   <img src="results/figures/fig03_iterations.png" width="96%" alt="五轮迭代输入画质、输出破坏力与口型同步16/16演进曲线" />
@@ -138,25 +138,25 @@ SyncBreaker 在肖像与语音公开发布前分别注入不可感知的微小�
 ---
 
 <a id="benchmarks"></a>
-## 🏆 16 / 16 主表量化对照
+## 16 / 16 主表定量对照
 
 严格遵循原论文约束（图像 $L_\infty \le 16/255$，音频相对峰值 $\le -30\text{ dB}$、SNR = `31.0 dB`，100 步优化，未修改公开版 Hallo 原生推理与 `Kim_Vocal_2` 人声分离），在 `HDTF`（50 对）与 `CelebA-HQ + LibriSpeech`（50 对）共 **100 对 / 8,000 帧** 正式样本上的全量实测如下（详见 [`results/round5_16of16_100pairs.json`](results/round5_16of16_100pairs.json)）：
 
 | 评估维度 | 指标 | HDTF 未保护 | HDTF 原论文 | **HDTF 本项目** | CelebA 未保护 | CelebA 原论文 | **CelebA 本项目** |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **生成视频保护** | **Sync ↓** | 6.749 | 1.070 | **0.896** ✅ | 6.719 | 0.850 | **0.827** ✅ |
-| | **FID ↑** | 0.00 | 204.28 | **308.21** ✅ | 0.00 | 210.43 | **223.70** ✅ |
-| | **V-SSIM ↓** | 1.000 | 0.560 | **0.289** ✅ | 1.000 | 0.460 | **0.356** ✅ |
-| | **V-PSNR (dB) ↓** | ∞ | 22.98 | **18.83** ✅ | ∞ | 19.98 | **19.31** ✅ |
-| **输入素材保真** | **I-SSIM ↑** | 1.000 | 0.660 | **0.707** ✅ | 1.000 | 0.690 | **0.719** ✅ |
-| | **I-PSNR (dB) ↑** | ∞ | 29.59 | **29.75** ✅ | ∞ | 29.56 | **29.74** ✅ |
-| | **PESQ ↑** | 4.64 | 2.45 | **2.93** ✅ | 4.64 | 1.63 | **2.99** ✅ |
-| | **SNR (dB) ↑** | ∞ | 26.53 | **31.00** ✅ | ∞ | 24.86 | **31.00** ✅ |
+| **生成视频保护** | **Sync ↓** | 6.749 | 1.070 | **0.896** | 6.719 | 0.850 | **0.827** |
+| | **FID ↑** | 0.00 | 204.28 | **308.21** | 0.00 | 210.43 | **223.70** |
+| | **V-SSIM ↓** | 1.000 | 0.560 | **0.289** | 1.000 | 0.460 | **0.356** |
+| | **V-PSNR (dB) ↓** | ∞ | 22.98 | **18.83** | ∞ | 19.98 | **19.31** |
+| **输入素材保真** | **I-SSIM ↑** | 1.000 | 0.660 | **0.707** | 1.000 | 0.690 | **0.719** |
+| | **I-PSNR (dB) ↑** | ∞ | 29.59 | **29.75** | ∞ | 29.56 | **29.74** |
+| | **PESQ ↑** | 4.64 | 2.45 | **2.93** | 4.64 | 1.63 | **2.99** |
+| | **SNR (dB) ↑** | ∞ | 26.53 | **31.00** | ∞ | 24.86 | **31.00** |
 
-> **评测口径透明披露**：强联合防护导致部分输出视频画面明显破坏，SyncNet 内置人脸检测器在 `CelebA-HQ`（`6/50` 对）与 `HDTF`（`18/50` 对）出现局部跟踪框丢失。上表报告基于干净基准轨迹框补全的全集 50/50 均值（`0.827` / `0.896`）；仅统计直接检出样本时为 `0.857` / `0.971`，详见 [`results/round5_16of16_100pairs.json`](results/round5_16of16_100pairs.json)。
+> **评测口径说明**：强联合防护导致部分输出视频画面明显破坏，SyncNet 内置人脸检测器在 `CelebA-HQ`（`6/50` 对）与 `HDTF`（`18/50` 对）出现局部跟踪框丢失。上表报告基于干净基准轨迹框补全的全集 50/50 均值（`0.827` / `0.896`）；仅统计直接检出样本时为 `0.857` / `0.971`，详见 [`results/round5_16of16_100pairs.json`](results/round5_16of16_100pairs.json)。
 
 <details>
-<summary><b>📊 展开查看：8 种预处理净化防御实测（CelebA-HQ 50 对 · 800 段视频）与 15/16 → 16/16 消融归因</b></summary>
+<summary><b>展开查看：8 种预处理净化防御实测（CelebA-HQ 50 对 · 800 段视频）与 15/16 → 16/16 消融归因</b></summary>
 
 <br>
 
@@ -188,7 +188,7 @@ SyncBreaker 在肖像与语音公开发布前分别注入不可感知的微小�
 ---
 
 <a id="extensions"></a>
-## 🔬 三大现实场景深度拓展
+## 三项现实场景拓展
 
 全部在 **100 对正式样本（纯语音，固定原始清晰人像）** 上完成控制变量实测，原始逐样本 JSON 均归档于 [`results/`](results/)：
 
@@ -201,7 +201,7 @@ SyncBreaker 在肖像与语音公开发布前分别注入不可感知的微小�
 </div>
 
 <details>
-<summary><b>🔍 展开查看：Hallo 去噪四阶段唇部跨注意力热图机理验证</b></summary>
+<summary><b>展开查看：Hallo 去噪四阶段唇部跨注意力热图机理验证</b></summary>
 <div align="center">
   <br>
   <img src="results/figures/caf-attention-heatmap-hd.png" width="96%" alt="Hallo去噪四阶段唇部跨注意力热图" />
@@ -229,7 +229,7 @@ SyncBreaker 在肖像与语音公开发布前分别注入不可感知的微小�
 ---
 
 <a id="web-ui"></a>
-## 🖥️ 交互式 Web 平台与华为云服务
+## 交互式 Web 平台与华为云服务
 
 项目配套自适应单页交互工作台（[`frontend/`](frontend/)）与 **华为云 ModelArts（华北-北京四 `Tesla V100-PCIE-32GB`）** 在线保护后端（[`service/`](service/)），支持本地免 GPU 核验全部实验数据，亦支持上传自定义人像与多格式语音（WAV/MP3/M4A/FLAC 自动转 16 kHz）实时生成并导出 ZIP/CSV/JSON 报告：
 
@@ -249,9 +249,9 @@ SyncBreaker 在肖像与语音公开发布前分别注入不可感知的微小�
 ---
 
 <a id="huawei-cloud"></a>
-## ☁️ 华为云 ModelArts & AutoDL 一键部署指南
+## 华为云 ModelArts 与 AutoDL 部署指南
 
-本项目已完成 **华为云华北-北京四 ModelArts 公共资源池（`1 × Tesla V100-PCIE-32GB` / `8 vCPUs` / `64 GiB`）** 全链路部署与实机联调，同时兼容 **AutoDL（RTX 4090 / A100 / H800）** 与任意 Linux CUDA 服务器。在 `≤ 36 GB` 显存显卡上自动触发 [`syncbreaker/huawei_memory.py`](syncbreaker/huawei_memory.py) 激活检查点与 3 阶段子进程显存释放，单卡 V100 峰值显存稳定在 **~18.7–19.0 GB**（远低于 32 GB 上限），完整跑通上传保护、Hallo 渲染与 SyncNet 评分回传。
+本项目已完成华为云华北-北京四 ModelArts 公共资源池单卡 V100 GPU 节点（`1 × Tesla V100-PCIE-32GB` / `8 vCPUs` / `64 GiB`）全链路部署与实机联调，同时兼容 AutoDL（RTX 4090 / A100 / H800）与常规 Linux CUDA 服务器。在 `≤ 36 GB` 显存显卡上自动触发 [`syncbreaker/huawei_memory.py`](syncbreaker/huawei_memory.py) 激活检查点与 3 阶段子进程显存释放，单卡 V100 峰值显存稳定在 **~18.7–19.0 GB**（低于 32 GB 上限），完整支持上传保护、Hallo 渲染与 SyncNet 评分回传。
 
 <div align="center">
   <img src="docs/media/huawei_console.jpg" width="90%" alt="华为云华北-北京四 ModelArts V100 公共资源池部署实例控制台" />
@@ -278,7 +278,7 @@ bash scripts/setup_cloud.sh
   WEIGHTS_ARCHIVE=/path/to/SyncBreaker_Weights/syncbreaker_weights.tar bash scripts/setup_cloud.sh
 ```
 
-> **为什么这套脚本实机零翻车？**[`scripts/setup_cloud.sh`](scripts/setup_cloud.sh) 已在全新空白华为云 ModelArts V100 实例上完整实测，内置 5 项防踩坑保护：① **硬锁定宿主 CUDA PyTorch**（自动生成 `-c` 约束文件锁定容器原装 `torch/torchvision/torchaudio`，彻底防止第三方包反向覆盖 V100 CUDA 核，并清理覆盖 `onnxruntime-gpu` 的 CPU 版 `onnxruntime`）；② **锁定全套兼容 wheel 依赖**（`mediapipe<0.10.30` 保留 `mp.solutions`、`audio-separator==0.17.2`、`protobuf<5`、`opencv<4.12`，剥离易编译失败的 `dlib` 至可选 `requirements-optional.txt`）；③ **双通道权重准备 + SHA-256 校验**（支持 `hf-mirror.com` 自动拉取，亦支持通过上方百度网盘离线权重包 `WEIGHTS_ARCHIVE=/path/to/syncbreaker_weights.tar bash scripts/setup_cloud.sh` 一键解压）；④ **自动建立 `pretrained_models` 与 `vendor/hallo/pretrained_models` 双软链并校验关键权重**；⑤ **严格 GPU 矩阵核 + 全模块导入自检**，打印 `READY` 即保证可端到端运行。
+> **脚本设计说明**：[`scripts/setup_cloud.sh`](scripts/setup_cloud.sh) 已在空白华为云 ModelArts V100 实例上完成实测，内置 5 项环境兼容处理：（1）锁定容器预装 CUDA PyTorch（自动生成 `-c` 约束文件锁定 `torch/torchvision/torchaudio`，避免第三方包覆盖 V100 CUDA 核，并清理会覆盖 `onnxruntime-gpu` 的 CPU 版 `onnxruntime`）；（2）固定兼容 wheel 依赖（`mediapipe<0.10.30` 保留 `mp.solutions`、`audio-separator==0.17.2`、`protobuf<5`、`opencv<4.12`，并将易编译失败的 `dlib` 拆分至 `requirements-optional.txt`）；（3）支持 `hf-mirror.com` 自动拉取或通过百度网盘权重包 `WEIGHTS_ARCHIVE=...` 本地导入并做 SHA-256 校验；（4）自动建立 `pretrained_models` 与 `vendor/hallo/pretrained_models` 软链并检查核心权重；（5）执行 GPU 矩阵核与模块导入自检，输出 `READY` 即表示部署就绪。
 
 ### 第 2 步：启动在线保护服务（按云平台任选其一）
 
@@ -315,7 +315,7 @@ bash scripts/setup_cloud.sh
 ---
 
 <a id="quickstart"></a>
-## ⚡ 快速开始
+## 快速开始
 
 ### 1. 免 GPU 1 分钟体验完整交互前端（推荐首先运行）
 
@@ -420,7 +420,7 @@ python3 frontend/serve_preview.py
 ---
 
 <a id="architecture"></a>
-## 🏗️ 项目架构与目录
+## 项目结构
 
 ```text
 SyncBreaker/
@@ -441,20 +441,20 @@ SyncBreaker/
 ---
 
 <a id="team"></a>
-## 👥 团队分工与引用
+## 团队分工与引用
 
-### 研发团队（北京理工大学 · 计算机科学与技术）
+### 成员与分工（北京理工大学 · 计算机科学与技术 · 第 T003 组）
 
-| 成员姓名（学号） | 角色定位 | 核心统筹与负责内容 |
+| 成员姓名（学号） | 角色 | 主要负责内容 |
 | :--- | :--- | :--- |
-| **潘治鑫**（`1120241050`） | 项目组长 · 核心算法、全栈代码与实验分析负责人 | 总揽顶层技术路线规划、方法论创新与全栈核心代码从零攻坚；独立推导实现非开源 MIS + CAF 双流引擎、Hallo 双分支无损对齐、感知保真凸集投影与时序-人声分离感知联合优化（达成 **16/16 全指标超越**）；全权完成 8 kHz 重采样、≤ 20 ms 抗剪辑与 34 dB 频谱掩蔽三大拓展建模及机理剖析，主导 340+ GPU 小时大规模实验监控、百对样本与 800 段抗净化统计归因分析及在线服务后端研发。 |
-| **蔺钶童**（`1120242181`） | 核心成员 · 华为云与前端部署及文档视觉负责人 | 主导华为云 ModelArts（华北-北京四 `Tesla V100-PCIE-32GB`）生产级推理环境适配、显存调控验证与在线保护服务全链路云端部署运维；全面负责单页多视图演示平台与三大拓展交互面板的前端部署与体验优化、结项技术报告体系化编撰精排及结项答辩 PPT 视觉架构与动态演播制作。 |
+| **潘治鑫**（`1120241050`） | 组长 | 负责整体技术方案设计、核心双流保护算法与全栈代码编写、8 kHz 重采样 / ≤ 20 ms 抗剪辑 / 34 dB 频谱掩蔽三项拓展建模及机理分析，以及 340+ GPU 小时实验运行监控与结果统计分析。 |
+| **蔺钶童**（`1120242181`） | 成员 | 负责华为云单卡 V100 在线推理服务部署运维、Web 交互前端部署与界面优化、结项技术报告撰写排版以及答辩 PPT 制作。 |
 
-### 🙏 致谢与伦理声明
+### 致谢与伦理声明
 - 衷心感谢 **毛先领老师** 与 **孙瑞卿、崔琛浩、黄睿勤助教** 在课程学习与项目实践中的悉心指导，同时致谢 **SyncBreaker** 原论文作者提出的研究框架与复旦大学 **Hallo** 开源社区公开的模型权重及推理代码。
-- 本项目仅用于**主动肖像与声纹隐私防御研究及教学演示**，旨在防止未经授权的深度伪造滥用；请遵守相关法律法规与数据隐私规范。
+- 本项目仅用于主动肖像与声纹隐私防御研究及教学演示，旨在防止未经授权的深度伪造滥用；请遵守相关法律法规与数据隐私规范。
 
-### 📜 Citation
+### Citation
 
 如果本项目的复现实现、工程分析或三项现实场景拓展对您的研究有帮助，请同时引用原论文与受害基准模型：
 

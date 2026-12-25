@@ -879,23 +879,23 @@
     main.innerHTML =
       pageHead(
         "关于我们",
-        "北京理工大学计算机科学与技术专业本科生研发团队，以“底层算法与实验分析全栈攻坚 + 云端工程部署与前端文档视觉闭环”深度协同，完成 SyncBreaker 非开源论文独立复现、16/16 全指标超越、三大现实场景拓展与云端在线防护系统落地。",
+        "北京理工大学计算机科学与技术专业课程项目小组，围绕 SyncBreaker 非开源论文完成独立复现、双数据集 16/16 指标超越、三项现实场景拓展与华为云在线保护服务部署。",
       ) +
       `<div class="team-grid">
         <article class="panel member">
           <img src="assets/team/pan.jpg" alt="潘治鑫">
           <div class="member-body">
             <h2>潘治鑫</h2>
-            <p class="member-id">项目组长 · 计算机科学与技术 · 学号 1120241050</p>
-            <p class="member-desc">总揽项目顶层技术路线规划、全栈核心代码编写与大规模实验监控及结果分析；独立推导构建非开源双流白盒对抗引擎（MIS + CAF），首创分支无损对齐、感知保真投影与时序-人声分离感知联合优化方法（实现 16/16 全指标超越论文），全权完成三大现实场景百对拓展建模、底层机理剖析及全量实验数据统计归因分析。</p>
+            <p class="member-id">组长 · 计算机科学与技术 · 学号 1120241050</p>
+            <p class="member-desc">负责项目整体技术方案设计、核心保护算法与全栈代码编写、三大现实场景拓展建模以及大规模实验监控与结果分析；独立推导实现非开源双流算法（MIS + CAF），完成分支对齐、保真投影与时序-人声分离感知联合优化，在双数据集上达成 16/16 指标优于原论文。</p>
             <ul class="member-highlights">
-              <li><b>核心算法编写与三大拓展探究</b>从零构建双流对抗计算图、自动化评测与后端核心代码库，独立完成 16/16 联合突破及 8 kHz 重采样（97/100 胜出）、≤ 20 ms 抗剪辑（96/100 胜出）与 34 dB 频谱掩蔽（100/100 音质提升）三大拓展建模。</li>
-              <li><b>大规模实验监控与多维结果分析</b>统筹 340+ GPU 小时多轮迭代与百对正式样本实验运行监控，完成 8 种净化器 800 段实测及三大拓展全量统计归因分析。</li>
+              <li><b>核心算法实现与拓展研究</b>从零编写双流对抗优化、自动化评测与推理服务核心代码，完成 8 kHz 重采样（97/100 改善）、≤ 20 ms 抗剪辑（96/100 优于固定 8 点）与 34 dB 频谱掩蔽（100/100 PESQ 提升）三项拓展实验与机理分析。</li>
+              <li><b>实验运行监控与结果分析</b>负责 340+ GPU 小时多轮迭代与百对样本评测监控，完成 8 种净化器 800 段测试及三项拓展的统计校验。</li>
             </ul>
             <div class="role-tags" aria-label="潘治鑫主要职责">
-              <span class="role-tag">顶层架构总设</span>
-              <span class="role-tag">全栈核心代码</span>
-              <span class="role-tag">16/16 方法首创</span>
+              <span class="role-tag">架构设计</span>
+              <span class="role-tag">核心代码</span>
+              <span class="role-tag">16/16 联合改进</span>
               <span class="role-tag">三大拓展建模</span>
               <span class="role-tag">实验监控与分析</span>
             </div>
@@ -905,22 +905,22 @@
           <img src="assets/team/lin.jpg" alt="蔺钶童">
           <div class="member-body">
             <h2>蔺钶童</h2>
-            <p class="member-id">核心成员 · 计算机科学与技术 · 学号 1120242181</p>
-            <p class="member-desc">主导华为云 ModelArts 异构算力推理环境构建与在线防护服务全链路云端部署运维；全面负责交互式演示工作台前端部署与视觉交互优化、万字级结项技术报告体系化编撰精排及答辩演示 PPT 视觉架构制作。</p>
+            <p class="member-id">成员 · 计算机科学与技术 · 学号 1120242181</p>
+            <p class="member-desc">负责华为云 ModelArts 单卡 V100（32 GB 显存）在线推理环境部署与运维、交互式 Web 前端部署与界面优化，以及结项技术报告撰写排版和答辩 PPT 制作。</p>
             <ul class="member-highlights">
-              <li><b>华为云推理服务与前端工程部署</b>完成华北-北京四 Tesla V100（32GB）生产级在线推理部署、显存调控运维，以及单页多视图演示平台与三大拓展交互面板部署优化。</li>
-              <li><b>技术文档编撰与答辩视觉制作</b>统筹结项技术报告全篇体系化撰写排版，以及结项答辩演示 PPT 视觉架构设计与动态演播制作。</li>
+              <li><b>华为云部署与前端优化</b>完成华北-北京四 Tesla V100（32 GB）在线保护服务部署与显存验证，负责五模块交互展示前端与三大拓展面板的页面部署及交互优化。</li>
+              <li><b>项目报告与答辩 PPT</b>负责结项技术报告的整体撰写与排版，以及结项答辩演示 PPT 的结构设计与制作。</li>
             </ul>
             <div class="role-tags" aria-label="蔺钶童主要职责">
-              <span class="role-tag">华为云端部署</span>
+              <span class="role-tag">华为云部署</span>
               <span class="role-tag">前端部署优化</span>
-              <span class="role-tag">技术报告编撰</span>
-              <span class="role-tag">答辩PPT制作</span>
+              <span class="role-tag">技术报告撰写</span>
+              <span class="role-tag">答辩 PPT 制作</span>
             </div>
           </div>
         </article>
       </div>
-      <p class="team-thanks">特别感谢毛先领老师与孙瑞卿、崔琛浩助教在课程学习与项目攻坚过程中的悉心指导，同时致谢 SyncBreaker 论文作者与 Hallo 开源社区。</p>`;
+      <p class="team-thanks">特别感谢毛先领老师以及孙瑞卿、崔琛浩、黄睿勤助教在课程学习与项目实践中的悉心指导，同时致谢 SyncBreaker 论文作者提出的研究框架与复旦大学 Hallo 开源社区公开的权重及推理代码。</p>`;
   }
 
   /* ---------- viewport auto-fit ---------- */
